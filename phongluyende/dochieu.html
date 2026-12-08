@@ -1,1 +1,1008 @@
-<!doctype html> <html lang=vi> <head> <meta charset=UTF-8> <meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"> <title>HopVan - Luyện Đề Đọc Hiểu</title> <meta property=og:title content="HOPVAN - Nền Tảng Học & Luyện Thi Ngữ Văn"> <meta property=og:description content="Nền tảng học tập Ngữ Văn tích hợp AI – hỗ trợ tự học thông minh."> <meta property=og:image content=https://hopvan.info.vn/panel-final.webp> <meta property=og:url content=https://hopvan.info.vn> <meta property=og:type content=article> <link rel=icon href=https://hopvan.info.vn/LOGO.WEBP> <link rel=manifest href=manifest.json> <meta name=theme-color content=#FF8F50> <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel=stylesheet> <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css> <script src=https://cdn.tailwindcss.com></script> <script src=https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js></script> <style>:root{--primary:#FF8F50;--glass-bg:rgba(255, 255, 255, 0.95)}body{font-family:'Plus Jakarta Sans',sans-serif;background-color:#fff5ec;height:100vh;overflow:hidden}#menu-placeholder{display:none!important}.main-content{width:100%;height:100vh;background:var(--glass-bg);padding:20px 40px;display:flex;flex-direction:column}.header-bar{flex-shrink:0;margin-bottom:15px;display:flex;justify-content:space-between;align-items:center}.workspace-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;flex:1;overflow:hidden;padding-bottom:20px}.column-card{background:#fff;border-radius:24px;border:1px solid rgba(255,143,80,.2);box-shadow:0 10px 30px rgba(0,0,0,.03);display:flex;flex-direction:column;height:100%;overflow:hidden}.card-header{padding:16px 24px;background:#fff7ed;border-bottom:1px solid #fed7aa;display:flex;justify-content:space-between;align-items:center;flex-shrink:0}.prompt-body{padding:30px;overflow-y:auto;flex:1;background-color:#fffcf8;transition:font-size .2s ease}.passage-box{background:#fff;padding:24px;border-radius:16px;border:1px solid #e2e8f0;box-shadow:0 4px 6px -1px rgba(0,0,0,.02);margin-bottom:24px;position:relative}.exam-content{font-family:Merriweather,serif;font-weight:300;font-size:1.1rem;line-height:2;color:#1e293b;text-align:justify;white-space:pre-wrap}.question-box{background:#f8fafc;padding:16px;border-radius:12px;border:1px solid #f1f5f9;margin-bottom:12px}.writing-area{width:100%;height:100%;padding:24px;border:none;outline:0;resize:none;font-size:1.1rem;line-height:2;color:#334155;background:0 0;font-family:Merriweather,serif;background-image:linear-gradient(#f1f5f9 1px,transparent 1px);background-size:100% 2.2rem;background-attachment:local}.footer-action{padding:16px;border-top:1px solid #f1f5f9;background:#fff;display:flex;justify-content:flex-end;flex-shrink:0}.submit-btn{background:linear-gradient(135deg,#ff8f50,#ff5e62);color:#fff;padding:12px 32px;border-radius:50px;font-weight:800;box-shadow:0 4px 15px rgba(255,143,80,.3);transition:.2s}.submit-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(255,143,80,.4)}::selection{background:#fed7aa;color:#431407}.highlight-yellow{background-color:#fef08a;border-bottom:2px solid #facc15}.highlight-green{background-color:#bbf7d0;border-bottom:2px solid #4ade80}.highlight-pink{background-color:#fbcfe8;border-bottom:2px solid #f472b6}#highlight-menu{position:absolute;display:none;background:#fff;border-radius:50px;box-shadow:0 10px 25px rgba(0,0,0,.15);padding:6px 10px;z-index:1000;gap:8px;border:1px solid #f3f4f6;animation:popIn .15s ease}.hl-btn{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid #fff;box-shadow:0 2px 5px rgba(0,0,0,.1);transition:transform .1s}.hl-btn:hover{transform:scale(1.2)}@keyframes popIn{from{transform:scale(.5) translateY(10px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}.custom-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);backdrop-filter:blur(5px);z-index:20000;justify-content:center;align-items:center;animation:fadeIn .2s}.modal-box{background:#fff;padding:30px;border-radius:24px;width:90%;max-width:400px;text-align:center;box-shadow:0 25px 50px -12px rgba(0,0,0,.25);transform:scale(.9);animation:zoomIn .2s forwards}.modal-icon{font-size:3rem;margin-bottom:15px}.modal-actions{margin-top:25px;display:flex;gap:10px;justify-content:center}.modal-btn{flex:1;padding:12px;border-radius:12px;font-weight:700;transition:.2s}.popup-error .modal-icon{color:#ef4444}.popup-error button{background:#ef4444;color:#fff}.popup-warning .modal-icon{color:#f59e0b}.popup-warning button{background:#f59e0b;color:#fff}.popup-info .modal-icon{color:#3b82f6}.popup-info button{background:#3b82f6;color:#fff}.loading-overlay{position:fixed;inset:0;background:rgba(255,255,255,.95);z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center}.loader-robot{font-size:4rem;color:var(--primary);animation:bounce 1s infinite}@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}@keyframes fadeIn{from{opacity:0}to{opacity:1}}@keyframes zoomIn{from{transform:scale(.9)}to{transform:scale(1)}}.mobile-header{display:none;position:fixed;top:0;left:0;right:0;height:70px;background:#fff;z-index:100;align-items:center;padding:0 20px;box-shadow:0 2px 10px rgba(0,0,0,.05)}@media (max-width:1024px){body{overflow:auto;height:auto}.mobile-header{display:flex}.header-bar{display:none}.main-content{padding:80px 16px 20px;height:auto}.workspace-grid{display:flex;flex-direction:column;height:auto}.column-card{height:600px}}#output-section{flex:1;min-height:0;display:none}#ai-correction-box{height:100%;overflow-y:auto;padding:0 20px;scroll-behavior:smooth}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:rgba(255,143,80,.05);border-radius:10px}::-webkit-scrollbar-thumb{background-color:rgba(255,143,80,.3);border-radius:10px;border:2px solid transparent;background-clip:content-box;transition:background-color .3s ease}::-webkit-scrollbar-thumb:hover{background-color:#ff8f50;border:1px solid transparent}::-webkit-scrollbar-button{display:none}.fs-modal-box{background:#fff;padding:45px 35px;border-radius:32px;width:90%;max-width:420px;text-align:center;position:relative;border:2px solid rgba(255,143,80,.2);box-shadow:0 20px 60px rgba(255,107,107,.15),0 0 30px rgba(255,143,80,.1);animation:popIn .4s cubic-bezier(.175,.885,.32,1.275) forwards}.fs-icon-wrap{width:80px;height:80px;margin:0 auto 25px;display:flex;align-items:center;justify-content:center;font-size:3rem;background:linear-gradient(135deg,#ff8f50 0,#ff6b6b 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 8px 15px rgba(255, 107, 107, .3))}.btn-neon-fs{width:100%;padding:16px;border-radius:18px;background:linear-gradient(135deg,#ff8f50 0,#ff6b6b 100%);color:#fff;font-weight:800;font-size:1.1rem;text-transform:none;box-shadow:0 10px 25px rgba(255,107,107,.3);transition:.3s;border:none;cursor:pointer}.btn-neon-fs:hover{transform:translateY(-3px);box-shadow:0 15px 35px rgba(255,107,107,.5);filter:brightness(1.1)}@keyframes popIn{from{transform:scale(.9);opacity:0}to{transform:scale(1);opacity:1}}.text-bad{background-color:#fee2e2;color:#dc2626;text-decoration:line-through;padding:2px 4px;border-radius:4px;margin-right:4px}.text-fix{background-color:#fef9c3;color:#b45309;font-weight:700;padding:2px 4px;border-radius:4px;border:1px dashed #facc15}.text-good{background-color:#dcfce7;color:#166534;font-style:italic;padding:2px 4px;border-radius:4px}.paper-edit-box{background-color:#fdfbf7;background-image:linear-gradient(#e5e7eb 1px,transparent 1px);background-size:100% 2.2rem;background-attachment:local;border:1px solid #e2e8f0;border-radius:16px;padding:2rem 2.5rem;font-family:Merriweather,serif;font-size:1.1rem;line-height:2.2rem;color:#334155;box-shadow:inset 0 2px 10px rgba(0,0,0,.02);overflow-x:hidden;text-align:justify}.paper-edit-box del{text-decoration-thickness:2px;text-decoration-color:#ef4444}.qa-block{background:#fff;border-radius:16px;border:1px solid #e2e8f0;margin-bottom:20px;overflow:hidden;box-shadow:0 4px 6px -1px rgba(0,0,0,.02);transition:all .3s ease}.qa-block:last-child{margin-bottom:0}.qa-block:focus-within{border-color:var(--primary);box-shadow:0 10px 25px rgba(255,143,80,.15);transform:translateY(-2px)}.qa-question{padding:16px 20px;background:#eff6ff;border-bottom:1px solid #bfdbfe;color:#1e3a8a;font-weight:600;font-size:.95rem;line-height:1.6}.qa-answer{width:100%;min-height:120px;padding:20px;border:none;outline:0;resize:vertical;font-family:Merriweather,serif;font-size:1.05rem;line-height:1.8;color:#334155;background:0 0;background-image:linear-gradient(#f1f5f9 1px,transparent 1px);background-size:100% 1.8rem;background-attachment:local}</style> </head> <body> <div id=highlight-menu> <button class="hl-btn bg-yellow-200" onclick='applyHighlight("highlight-yellow")' title=Vàng></button> <button class="hl-btn bg-green-200" onclick='applyHighlight("highlight-green")' title=Xanh></button> <button class="hl-btn bg-pink-200" onclick='applyHighlight("highlight-pink")' title=Hồng></button> <button class="hl-btn bg-gray-100 text-gray-500 flex items-center justify-center" onclick=removeHighlight() title=Xóa><i class="fas fa-eraser text-xs"></i></button> </div> <div class=loading-overlay id=loading-overlay> <div class=loader-robot><i class="fas fa-robot"></i></div> </div> <div id=generic-popup class=custom-modal> <div class=modal-box> <div id=popup-icon class=modal-icon><i class="fas fa-info-circle"></i></div> <h3 id=popup-title class="font-bold text-xl mb-2 text-gray-800">Thông báo</h3> <p id=popup-message class=text-gray-600>Nội dung thông báo...</p> <div class=modal-actions><button onclick=closePopup() class="modal-btn hover:opacity-90">Đã hiểu</button></div> </div> </div> <div id=short-essay-popup class=custom-modal> <div class="modal-box popup-warning"> <div class=modal-icon><i class="fas fa-pen-nib"></i></div> <h3 class="font-bold text-xl mb-2">Bài Quá Ngắn</h3> <p class=text-gray-600>Bài làm cần ít nhất <strong>50 từ</strong> để AI chấm chính xác. Hãy viết thêm chút nữa nhé!</p> <div class=modal-actions><button onclick='document.getElementById("short-essay-popup").style.display="none"' class="modal-btn bg-orange-100 !text-white-600 hover:bg-orange-200">Viết tiếp</button></div> </div> </div> <div id=fullscreen-popup class=custom-modal style=display:none;z-index:40000;background:rgba(255,245,236,.7);backdrop-filter:blur(8px)> <div class=fs-modal-box> <div class=fs-icon-wrap> <i class="fas fa-expand-arrows-alt"></i> </div> <h3 class="text-2xl font-black text-gray-800 mb-2">Chế độ Làm bài thi</h3> <p class="text-gray-500 leading-relaxed mb-8 px-4">Để đảm bảo sự tập trung cao nhất, hệ thống sẽ chuyển sang <b>Toàn màn hình</b>.</p> <div class=modal-actions> <button onclick=enableFullscreen() class=btn-neon-fs>Tiếp tục</button> </div> </div> </div> <div class="mobile-header lg:hidden"> <a href=../dashboard/phongluyende.html class="flex items-center gap-3 text-gray-600 hover:text-orange-500 transition active:scale-95"> <div class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center shadow-sm border border-gray-200"> <i class="fas fa-arrow-left text-sm"></i> </div> <span class="font-bold text-gray-700 text-sm">Thoát</span> </a> <div class="ml-auto bg-gray-900 text-white px-3 py-1 rounded text-xs font-bold font-mono" id=timer-mobile>120:00</div> </div> <div class=dashboard-container> <div id=menu-placeholder></div> <main class=main-content> <div class="header-bar hidden lg:flex"> <div class="flex items-center gap-4"> <a href=../dashboard/phongluyende.html class="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-orange-500 transition shadow-sm"><i class="fas fa-arrow-left"></i></a> <h2 class="text-2xl font-black text-gray-800">Luyện đề đọc hiểu</h2> </div> <div class="flex items-center gap-4"> <div class="bg-white rounded-xl border border-gray-200 flex items-center p-1 shadow-sm"> <span class="text-xs font-bold text-gray-400 pl-3 pr-2 uppercase">Cỡ đề:</span> <button onclick=adjustPromptSize(-1) class="w-8 h-8 flex items-center justify-center hover:bg-gray-100 rounded text-gray-600"><i class="fas fa-minus text-xs"></i></button> <span class="w-px h-4 bg-gray-200 mx-1"></span> <button onclick=adjustPromptSize(1) class="w-8 h-8 flex items-center justify-center hover:bg-gray-100 rounded text-gray-600"><i class="fas fa-plus text-xs"></i></button> </div> <button onclick=randomizeQuestion() class="bg-white px-4 py-2 rounded-xl font-bold text-gray-600 hover:text-orange-600 border border-gray-200 text-sm shadow-sm flex gap-2 items-center"><i class="fas fa-sync-alt"></i> Đổi đề</button> <div class="bg-gray-900 text-white px-5 py-2 rounded-xl font-mono font-bold flex items-center gap-2 shadow-lg"><i class="fas fa-clock text-orange-400"></i> <span id=timer>30:00</span></div> </div> </div> <div class=workspace-grid> <div class=column-card> <div class=card-header> <div class="flex items-center gap-2"><span class="font-bold text-orange-600 uppercase text-xs tracking-widest bg-white px-3 py-1 rounded-full border border-orange-100"><i class="fas fa-book-open mr-1"></i> Ngữ liệu đọc hiểu</span><span class="text-[10px] text-gray-400 italic">(Bôi đen để Highlight)</span></div> <span id=exam-code class="text-xs font-bold text-gray-400">LOADING...</span> </div> <div class="scrollable-content prompt-body" id=prompt-content> <div class="animate-pulse space-y-4"><div class="h-4 bg-gray-200 rounded w-3/4"></div><div class="h-4 bg-gray-200 rounded w-full"></div><div class="h-4 bg-gray-200 rounded w-5/6"></div></div> </div> </div> <div class="column-card relative"> <div id=input-section class="flex flex-col h-full"> <div class="card-header bg-white"> <span class="font-black text-xs text-gray-400 uppercase tracking-widest">BÀI LÀM CỦA BẠN</span> <div class="flex gap-2"> <button onclick=triggerFileUpload() class="text-xs font-bold text-blue-500 bg-blue-50 px-3 py-1 rounded hover:bg-blue-100 transition"><i class="fas fa-paperclip mr-1"></i> Tải file</button> <input type=file id=file-upload class=hidden accept=".txt, .docx"> <span id=word-count class="text-xs font-bold text-gray-400 bg-gray-100 px-2 py-1 rounded">0 TỪ</span> </div> </div> <div id=dynamic-qa-container class="flex-1 overflow-y-auto p-5 bg-[#fafaf9] custom-scrollbar" style=min-height:0> </div> <div class=footer-action><button onclick=handleAISubmission() class="submit-btn flex items-center gap-2"><span>NỘP BÀI</span> <i class="fas fa-paper-plane"></i></button></div> </div> <div id=output-section class="hidden h-full flex-col"> <div class="card-header bg-gray-900 border-none text-white"><span class="font-bold text-sm uppercase"><i class="fas fa-robot mr-2 text-orange-400"></i>Kết quả chấm</span><button onclick=resetExam() class="text-xs bg-white/20 hover:bg-white/30 px-3 py-1 rounded transition">Làm lại</button></div> <div id=ai-correction-box class=ai-result-view></div> </div> </div> </div> </main> </div> <script type=module src=../presence.js></script> <script type=module src=../check-maintenance.js></script> <script type=module>import{initializeApp}from"https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";import{getFirestore,collection,addDoc,serverTimestamp,getDocs}from"https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";const firebaseConfig={apiKey:"AIzaSyAJ9C2biYeiLPmhakzLZ4mEqfO9_VgPSZE",authDomain:"hopvan-9a648.firebaseapp.com",projectId:"hopvan-9a648",storageBucket:"hopvan-9a648.appspot.com",messagingSenderId:"429347196227",appId:"1:429347196227:web:917b8d019f0efd0f7833f6",measurementId:"G-1BG8PSRG0R"},app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),API_URL="/.netlify/functions/gemini-proxy";let questionsData=[];window.currentExamData=null,window.showPopup=(e,t,n="info")=>{const s=document.getElementById("generic-popup"),a=s.querySelector(".modal-box"),i=document.getElementById("popup-icon");a.classList.remove("popup-error","popup-warning","popup-info"),document.getElementById("popup-title").innerText=e,document.getElementById("popup-message").innerText=t,"error"===n?(a.classList.add("popup-error"),i.innerHTML='<i class="fas fa-exclamation-circle"></i>'):"warning"===n?(a.classList.add("popup-warning"),i.innerHTML='<i class="fas fa-exclamation-triangle"></i>'):(a.classList.add("popup-info"),i.innerHTML='<i class="fas fa-info-circle"></i>'),s.style.display="flex"},window.closePopup=()=>document.getElementById("generic-popup").style.display="none";let timerInterval,promptFontSize=17;async function loadQuestions(){try{const e=await getDocs(collection(db,"reading_bank"));if(questionsData=[],e.forEach((e=>questionsData.push({id:e.id,...e.data()}))),0===questionsData.length)return void(document.getElementById("prompt-content").innerHTML='<div class="text-center py-10 text-gray-400">Kho đề trống.</div>');randomizeQuestion()}catch(e){console.error("Lỗi:",e),showPopup("Lỗi Kết Nối","Không thể tải đề thi: "+e.message,"error")}}function setupHighlightEvent(){const e=document.getElementById("reading-passage"),t=document.getElementById("highlight-menu");e&&t&&(e.onmouseup=()=>{setTimeout((()=>{const n=window.getSelection();if(n.toString().trim().length>0&&e.contains(n.anchorNode)){const e=n.getRangeAt(0).getBoundingClientRect();t.style.top=e.top+window.scrollY-45+"px",t.style.left=e.left+e.width/2-60+"px",t.style.display="flex"}else t.style.display="none"}),10)},document.onmousedown=n=>{t.contains(n.target)||e.contains(n.target)||(t.style.display="none")})}async function getRandomGroqKey(){try{const e=sessionStorage.getItem("hopvan_cached_groq_keys");let t=[];if(e)t=JSON.parse(e);else{const e=`https://firestore.googleapis.com/v1/projects/hopvan-9a648/databases/(default)/documents/system_settings/api_keys?t=${Date.now()}`,n=await fetch(e),s=await n.json();if(s.error){if(console.error("Firebase REST Error:",s.error.message),403===s.error.code)throw new Error("Chưa cấp quyền Đọc (read) cho bảng api_keys trong Firestore Rules.");if(429===s.error.code){const e="Đã hết lượt sử dụng tính năng AI của ngày hôm nay (vượt quá giới hạn dữ liệu miễn phí). Vui lòng trở lại vào ngày mai!";if("function"==typeof window.showPopup)window.showPopup("Hết lượt sử dụng",e,"warning");else{const t=document.createElement("div");t.style.cssText="position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);z-index:999999;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s ease;";const n=document.createElement("div");n.style.cssText="background:white;padding:24px;border-radius:16px;max-width:400px;width:90%;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.2);transform:translateY(20px);transition:all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);",n.innerHTML=`\n                                <div style="width:60px;height:60px;background:#FEF2F2;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">\n                                    <i class="fas fa-exclamation-triangle" style="font-size:28px;color:#EF4444;"></i>\n                                </div>\n                                <h3 style="margin:0 0 8px;font-size:20px;font-weight:700;color:#1F2937;font-family:sans-serif;">Hết lượt sử dụng</h3>\n                                <p style="margin:0 0 24px;font-size:14px;color:#4B5563;line-height:1.5;font-family:sans-serif;">${e}</p>\n                                <button style="background:#EF4444;color:white;border:none;padding:10px 24px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;transition:background 0.2s;width:100%;" onmouseover="this.style.background='#DC2626'" onmouseout="this.style.background='#EF4444'">Đã Hiểu</button>\n                            `,t.appendChild(n),document.body.appendChild(t),requestAnimationFrame((()=>{t.style.opacity="1",n.style.transform="translateY(0)"}));const s=n.querySelector("button"),a=()=>{t.style.opacity="0",n.style.transform="translateY(20px)",setTimeout((()=>t.remove()),300)};s.onclick=a,t.onclick=e=>{e.target===t&&a()}}throw new Error(e)}throw new Error(s.error.message)}const a=s?.fields?.groq_keys?.arrayValue?.values;a&&a.length>0&&(t=a.map((e=>e.stringValue)).filter(Boolean),t.length>0&&sessionStorage.setItem("hopvan_cached_groq_keys",JSON.stringify(t)))}return t.length>0?t[Math.floor(Math.random()*t.length)]:null}catch(e){throw console.error("Lỗi khi lấy Groq API Key:",e),e}}window.adjustPromptSize=e=>{promptFontSize+=e,promptFontSize<14&&(promptFontSize=14),promptFontSize>26&&(promptFontSize=26),document.querySelector(".prompt-body").style.fontSize=`${promptFontSize}px`,document.querySelectorAll(".exam-content").forEach((e=>e.style.fontSize=`${promptFontSize}px`))},window.randomizeQuestion=()=>{if(!questionsData||0===questionsData.length)return;const e=questionsData[Math.floor(Math.random()*questionsData.length)];window.currentExamData=e,document.getElementById("exam-code").innerText=`MÃ: ${e.id.slice(0,6).toUpperCase()}`,setupHighlightEvent(),document.getElementById("prompt-content").innerHTML=`\n            <div id="reading-passage" class="relative pb-10">\n                <div class="mb-4">\n                    <h3 class="font-bold text-lg text-gray-800 mb-4 border-b pb-2">${e.title||"Văn bản Đọc Hiểu"}</h3>\n                    <div class="passage-box shadow-sm">\n                        <div class="exam-content highlight-text" id="text-content">${e.text||"Đang cập nhật..."}</div>\n                    </div>\n                </div>\n            </div>`;const t=document.getElementById("dynamic-qa-container");t&&(t.innerHTML=(e.questions||[]).map(((e,t)=>`\n                <div class="qa-block">\n                    <div class="qa-question">\n                        <span class="font-black text-orange-500 uppercase text-xs mr-2 px-2 py-1 bg-white rounded-md shadow-sm">Câu ${t+1}</span>\n                        ${e.q}\n                    </div>\n                    <textarea class="qa-answer student-answer-field" data-q-index="${t+1}" placeholder="Nhập câu trả lời của bạn cho Câu ${t+1}..."></textarea>\n                </div>\n            `)).join("")),promptFontSize=17,document.querySelector(".prompt-body").style.fontSize="17px",setTimeout(setupHighlightEvent,100),updateTotalWordCount()},window.applyHighlight=e=>{try{const t=window.getSelection();if(!t.rangeCount)return;const n=document.createElement("span");n.className=e,t.getRangeAt(0).surroundContents(n),t.removeAllRanges(),document.getElementById("highlight-menu").style.display="none"}catch(e){showPopup("Chú ý","Không thể tô đè hoặc kéo qua nhiều đoạn văn!","warning")}},window.removeHighlight=()=>{const e=window.getSelection();if(!e.rangeCount)return;let t=e.anchorNode;3===t.nodeType&&(t=t.parentElement),"SPAN"===t.tagName&&t.className.includes("highlight-")&&(t.replaceWith(document.createTextNode(t.innerText)),document.getElementById("highlight-menu").style.display="none",e.removeAllRanges())},window.renderAIResult=function(e){document.getElementById("input-section").classList.add("hidden");const t=document.getElementById("output-section");t.style.display="flex",t.classList.remove("hidden"),t.classList.add("flex-col","h-full");const n=parseInt(e.human_score)||100,s=n>75?"#22c55e":n>50?"#f59e0b":"#ef4444",a=(e,t,n,s)=>{if(!e||0===e.length)return'<div class="text-gray-400 italic text-sm">Không có ghi nhận.</div>';return(Array.isArray(e)?e:e.split("<br>").filter((e=>""!==e.trim()))).map((e=>`<div class="flex gap-3 mb-3 items-start"><i class="fas ${t} mt-1 ${n} shrink-0"></i><span class="${s} leading-relaxed">${e}</span></div>`)).join("")},i=`\n            <div class="result-container space-y-6 max-w-5xl mx-auto pb-12 w-full custom-scrollbar" style="font-family: 'Plus Jakarta Sans', sans-serif; padding: 20px;">\n                \n                <div class="bg-white rounded-3xl p-6 md:p-8 border border-orange-100 shadow-[0_10px_40px_rgba(255,143,80,0.1)] flex flex-col md:flex-row gap-8 items-center mt-4">\n                    <div class="shrink-0 relative w-36 h-36 rounded-full bg-orange-50 border-[8px] border-orange-400 flex flex-col items-center justify-center shadow-inner">\n                        <div class="text-center z-10 flex flex-col items-center">\n                            <div class="text-5xl font-black bg-gradient-to-br from-orange-500 to-red-600 -webkit-background-clip-text text-transparent bg-clip-text leading-none flex items-baseline">\n                                ${e.reading_score}<span class="text-xl text-gray-400 ml-1">/4.0</span>\n                            </div>\n                            <span class="text-[10px] font-black text-orange-400 uppercase mt-2 tracking-widest">Đọc Hiểu</span>\n                        </div>\n                    </div>\n                    \n                    <div class="flex-1 text-center md:text-left">\n                        <h3 class="text-xl font-black text-gray-800 mb-3 uppercase flex items-center gap-2 justify-center md:justify-start">\n                            <i class="fas fa-comment-dots text-orange-500 text-2xl"></i> Nhận xét tổng quan\n                        </h3>\n                        <p class="text-gray-600 text-[1.05rem] leading-relaxed font-medium">\n                            ${e.general_comment||"Bài làm đã được AI chấm hoàn tất."}\n                        </p>\n                        <div class="mt-3 inline-block px-4 py-1.5 bg-blue-50 text-blue-700 rounded-xl text-[13px] font-bold border border-blue-100">\n                            <i class="fas fa-tasks mr-1"></i> ${e.detailed_breakdown||"Phân tích điểm thành phần"}\n                        </div>\n                        <div class="mt-2 block">\n                            ${e.confidence_level?`<div class="inline-flex items-center px-3 py-1 bg-gray-100 text-gray-600 rounded-lg text-xs font-bold border border-gray-200 mt-2"><i class="fas fa-shield-alt text-orange-500 mr-2"></i> Độ tự tin AI: ${e.confidence_level}</div>`:""}\n                        </div>\n                    </div>\n                </div>\n\n                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">\n                    <div class="flex justify-between items-center mb-2">\n                        <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Độ chân thực (AI Check)</span>\n                        <span class="font-bold text-sm" style="color:${s}">${n}%</span>\n                    </div>\n                    <div class="h-2 bg-gray-100 rounded-full overflow-hidden">\n                        <div style="width:${n}%; background:${s}" class="h-full"></div>\n                    </div>\n                    ${e.ai_comment?`<p class="text-xs text-gray-400 mt-3 italic font-medium leading-relaxed">${e.ai_comment}</p>`:""}\n                </div>\n\n                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">\n                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-3xl p-6 md:p-8 border border-green-100 shadow-sm relative overflow-hidden">\n                        <div class="absolute -top-4 -right-4 p-4 opacity-10 text-8xl text-green-500"><i class="fas fa-check-circle"></i></div>\n                        <h4 class="text-green-700 font-black text-sm uppercase tracking-wider mb-5 flex items-center gap-2 relative z-10">\n                            <i class="fas fa-star text-green-500 text-lg"></i> Điểm đã làm tốt\n                        </h4>\n                        <div class="text-[0.95rem] text-green-800 font-medium leading-relaxed relative z-10 space-y-3">\n                             ${a(e.strengths,"fa-check","text-green-500","text-green-800")}\n                        </div>\n                    </div>\n                    <div class="bg-gradient-to-br from-red-50 to-rose-50 rounded-3xl p-6 md:p-8 border border-red-100 shadow-sm relative overflow-hidden">\n                        <div class="absolute -top-4 -right-4 p-4 opacity-10 text-8xl text-red-500"><i class="fas fa-exclamation-circle"></i></div>\n                        <h4 class="text-red-700 font-black text-sm uppercase tracking-wider mb-5 flex items-center gap-2 relative z-10">\n                            <i class="fas fa-tools text-red-500 text-lg"></i> Cần khắc phục\n                        </h4>\n                        <div class="text-[0.95rem] text-red-800 font-medium leading-relaxed relative z-10 space-y-3">\n                             ${a(e.weaknesses,"fa-times","text-red-500","text-red-800")}\n                        </div>\n                    </div>\n                </div>\n\n                <div class="mt-8 bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">\n                    <div class="bg-slate-50 border-b border-gray-100 p-5 md:p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">\n                        <h3 class="text-slate-800 font-black text-sm uppercase tracking-wider flex items-center gap-3">\n                            <div class="w-10 h-10 bg-orange-100 text-orange-500 rounded-xl flex items-center justify-center text-lg"><i class="fas fa-highlighter"></i></div> \n                            Bài chữa chi tiết\n                        </h3>\n                        <div class="flex flex-wrap gap-3 text-[11px] font-bold bg-white px-4 py-2 rounded-xl shadow-sm border border-gray-100">\n                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-red-100 border border-red-200"></span> Gạch bỏ / Lỗi sai</span>\n                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-blue-100 border border-blue-200"></span> Gợi ý sửa / Thêm ý</span>\n                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-yellow-100 border border-yellow-200"></span> Khen ngợi</span>\n                        </div>\n                    </div>\n                    <div class="p-6 md:p-10 bg-white">\n                        <div class="paper-edit-box text-gray-800 text-[1.1rem] leading-[2.2rem]">\n                            ${e.detailed_edit||e.correction_html||"Không có phản hồi chi tiết."}\n                        </div>\n                    </div>\n                </div>\n\n                ${e.orientation?`\n                <div class="bg-slate-900 text-white p-8 md:p-10 rounded-3xl shadow-xl relative overflow-hidden mt-8">\n                    <div class="absolute -right-10 -bottom-10 opacity-5 text-9xl text-white"><i class="fas fa-compass"></i></div>\n                    <div class="flex items-center gap-3 mb-4">\n                        <div class="w-10 h-10 bg-orange-500/20 text-orange-400 rounded-xl flex items-center justify-center text-xl"><i class="fas fa-lightbulb"></i></div>\n                        <span class="text-sm font-black uppercase tracking-widest text-orange-400">Định hướng kĩ năng</span>\n                    </div>\n                    <p class="text-gray-300 font-medium leading-relaxed relative z-10 text-[1.05rem]">${e.orientation}</p>\n                </div>`:""}\n\n            </div>\n        `;document.getElementById("ai-correction-box").innerHTML=i},window.handleAISubmission=async()=>{const e=document.querySelectorAll(".student-answer-field");let t="",n=0;if(e.forEach((e=>{const s=e.value.trim(),a=e.getAttribute("data-q-index");s&&(t+=`[Câu ${a}]: ${s}\n\n`,n+=s.split(/\s+/).filter((e=>e)).length)})),n<30)return document.getElementById("short-essay-popup").style.display="flex",void(document.querySelector("#short-essay-popup p").innerHTML="Tổng số từ các câu trả lời cần ít nhất <strong>30 từ</strong> để AI chấm chính xác. Hãy viết thêm nhé!");const s=document.getElementById("loading-overlay");s.style.display="flex",clearInterval(timerInterval);const a=window.currentExamData;if(!a)return showPopup("Lỗi","Dữ liệu đề bị trống. Hãy reload trang.","error"),void(s.style.display="none");try{const e=await fetch("prompts.json"),n=await e.json(),i=e=>e?(Array.isArray(e)&&(e=e.join(" | ")),String(e).replace(/"/g,"'").replace(/\n/g,"<br>").replace(/\\/g,"/")):"Không có";let o=n.de_doc_hieu;const r=a.questions?a.questions.map(((e,t)=>`Câu ${t+1}: ${e.q}`)).join(" | "):"Không có";o=o.split("{{DOC_HIEU}}").join(i(a.text)).split("{{CAU_HOI}}").join(i(r)).split("{{BAI_LAM}}").join(i(t)),o+="\n\n[LƯU Ý KỸ THUẬT QUAN TRỌNG]: Bắt buộc trả về kết quả dưới định dạng JSON hợp lệ. Đề đọc hiểu này được chấm trên thang điểm tối đa là 4.0 điểm.";const l=await getRandomGroqKey();if(!l)throw new Error("Hệ thống chưa được cấu hình API Key. Vui lòng liên hệ Admin.");const d=await fetch("https://api.groq.com/openai/v1/chat/completions",{method:"POST",headers:{Authorization:`Bearer ${l}`,"Content-Type":"application/json"},body:JSON.stringify({model:"openai/gpt-oss-120b",messages:[{role:"system",content:o},{role:"user",content:`[BÀI LÀM CỦA HỌC SINH]\n${i(t)}`}],temperature:.3,max_completion_tokens:2048,reasoning_effort:"medium",response_format:{type:"json_object"}})});if(!d.ok){const e=await d.json();if(console.error("Groq Error:",e),429===d.status)throw new Error("Hệ thống đang quá tải request, vui lòng thử lại sau giây lát.");if(401===d.status)throw new Error("API Key không hợp lệ hoặc đã bị khóa.");throw new Error("Lỗi kết nối máy chủ AI.")}const c=await d.json();if(!c.choices||!c.choices[0]||!c.choices[0].message)throw new Error("NO_CONTENT");let p=c.choices[0].message.content;p=p.replace(/[`]{3}json/g,"").replace(/[`]{3}/g,"").trim();const m=p.indexOf("{"),u=p.lastIndexOf("}");-1!==m&&-1!==u&&(p=p.substring(m,u+1)),p=p.replace(/[\u0000-\u0019]+/g,"");const g=JSON.parse(p);if(!1===g.is_valid)return showPopup("Bài làm không hợp lệ",g.message||"Phát hiện nội dung chống phá, spam. Hệ thống từ chối chấm!","error"),void(s.style.display="none");let h=parseFloat(g.reading_score);isNaN(h)&&(h=0),h>4&&(h=4),g.reading_score=h,g.human_score=parseInt(g.human_score)||100,renderAIResult(g),auth.currentUser&&await addDoc(collection(db,"exam_history"),{userId:auth.currentUser.uid,userName:auth.currentUser.displayName||auth.currentUser.email.split("@")[0],examId:a.id||"READING_COMP",prompt:a.title||"Đề Đọc Hiểu",essay:t,score:g.reading_score,human_score:g.human_score,detailed_breakdown:g.detailed_breakdown||"",ai_comment:g.ai_comment||"",general_comment:g.general_comment||"",strengths:g.strengths||[],weaknesses:g.weaknesses||[],detailed_edit:g.detailed_edit||"",feedback:g.detailed_edit||g.correction_html||"",orientation:g.orientation||"",confidence_level:g.confidence_level||"Không xác định",timestamp:serverTimestamp()})}catch(e){console.error(e);let t="Có lỗi xảy ra, vui lòng thử lại!";(e.message.includes("Hệ thống đang quá tải")||e.message.includes("API Key"))&&(t=e.message),"SyntaxError"===e.name&&(t="Dữ liệu AI trả về bị lỗi cấu trúc. Vui lòng bấm nộp lại!"),showPopup("Lỗi AI",t,"error")}finally{s.style.display="none"}},window.resetExam=()=>{document.getElementById("input-section").classList.remove("hidden"),document.getElementById("output-section").classList.add("hidden"),document.getElementById("output-section").style.display="none",timeLeft=1800,startTimer()};let timeLeft=1800;function startTimer(){clearInterval(timerInterval),timerInterval=setInterval((()=>{if(timeLeft>0){timeLeft--;const e=Math.floor(timeLeft/60),t=timeLeft%60,n=`${Math.floor(e/60)}:${(e%60).toString().padStart(2,"0")}:${t.toString().padStart(2,"0")}`;document.getElementById("timer").innerText=n,document.getElementById("timer-mobile")&&(document.getElementById("timer-mobile").innerText=n)}else 0===timeLeft&&(timeLeft=-1,showPopup("Hết Giờ","Đã hết thời gian làm bài Đọc Hiểu!","warning"))}),1e3)}onAuthStateChanged(auth,(e=>{e?(startTimer(),loadQuestions()):window.location.href="../log.html"})),document.getElementById("file-upload").addEventListener("change",(e=>{const t=e.target.files[0];if(!t)return;const n=new FileReader;t.name.endsWith(".docx")?(n.onload=e=>mammoth.extractRawText({arrayBuffer:e.target.result}).then((e=>document.getElementById("student-essay").value=e.value)),n.readAsArrayBuffer(t)):showPopup("Lỗi","Chỉ nhận file .docx","error")})),window.updateTotalWordCount=()=>{const e=document.querySelectorAll(".student-answer-field");let t=0;e.forEach((e=>{t+=e.value.trim().split(/\s+/).filter((e=>e)).length})),document.getElementById("word-count").innerText=`${t} TỪ`};const qaContainerNode=document.getElementById("dynamic-qa-container");qaContainerNode&&(qaContainerNode.addEventListener("input",(e=>{e.target.classList.contains("student-answer-field")&&updateTotalWordCount()})),qaContainerNode.addEventListener("paste",(e=>{e.target.classList.contains("student-answer-field")&&(e.preventDefault(),showPopup("Chế độ Luyện Tập","Vui lòng tự gõ bài để rèn luyện tư duy.\nHệ thống không cho phép Copy-Paste.","warning"))})),["copy","cut","drop","contextmenu"].forEach((e=>{qaContainerNode.addEventListener(e,(e=>{e.target.classList.contains("student-answer-field")&&e.preventDefault()}))}))),window.triggerFileUpload=()=>{document.fullscreenElement||document.webkitFullscreenElement||document.msFullscreenElement?(document.exitFullscreen?document.exitFullscreen():document.webkitExitFullscreen?document.webkitExitFullscreen():document.msExitFullscreen&&document.msExitFullscreen(),setTimeout((()=>{document.getElementById("file-upload").click()}),400)):document.getElementById("file-upload").click()},window.enableFullscreen=()=>{const e=document.documentElement;e.requestFullscreen?e.requestFullscreen():e.webkitRequestFullscreen?e.webkitRequestFullscreen():e.msRequestFullscreen&&e.msRequestFullscreen(),document.getElementById("fullscreen-popup").style.display="none"},window.addEventListener("load",(()=>{document.fullscreenElement||setTimeout((()=>{document.getElementById("fullscreen-popup").style.display="flex"}),500)})),document.addEventListener("fullscreenchange",(()=>{document.fullscreenElement}));const essayArea=document.getElementById("student-essay");essayArea&&(essayArea.addEventListener("paste",(e=>{e.preventDefault(),showPopup("Chế độ Luyện Tập","Vui lòng tự gõ bài để rèn luyện tư duy.\nHệ thống không cho phép Copy-Paste.","warning")})),essayArea.addEventListener("copy",(e=>e.preventDefault())),essayArea.addEventListener("cut",(e=>e.preventDefault())),essayArea.addEventListener("drop",(e=>e.preventDefault())),essayArea.addEventListener("contextmenu",(e=>{e.preventDefault()})))</script> <script>document.addEventListener("contextmenu",(function(e){e.preventDefault()})),document.addEventListener("keydown",(function(e){if("F12"===e.key||123===e.keyCode)return e.preventDefault(),!1;if(e.ctrlKey){switch(e.key.toLowerCase()){case"u":case"s":case"p":return e.preventDefault(),!1}if(e.shiftKey)switch(e.key.toLowerCase()){case"i":case"j":case"c":return e.preventDefault(),!1}}}))</script> 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HopVan - Luyện Đề Đọc Hiểu</title>
+    
+    <meta property="og:title" content="HOPVAN - Nền Tảng Học & Luyện Thi Ngữ Văn" />
+    <meta property="og:description" content="Nền tảng học tập Ngữ Văn tích hợp AI – hỗ trợ tự học thông minh." />
+    <meta property="og:image" content="https://hopvan.info.vn/panel-final.webp" />
+    <meta property="og:url" content="https://hopvan.info.vn" />
+    <meta property="og:type" content="article" />
+
+    <link rel="icon" href="https://hopvan.info.vn/LOGO.WEBP" />
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#FF8F50">
+
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+
+    <style>
+        :root { --primary: #FF8F50; --glass-bg: rgba(255, 255, 255, 0.95); }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #FFF5EC; height: 100vh; overflow: hidden; }
+        #menu-placeholder { display: none !important; }
+        .main-content { width: 100%; height: 100vh; background: var(--glass-bg); padding: 20px 40px; display: flex; flex-direction: column; }
+        .header-bar { flex-shrink: 0; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; }
+        .workspace-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; flex: 1; overflow: hidden; padding-bottom: 20px; }
+        .column-card { background: white; border-radius: 24px; border: 1px solid rgba(255, 143, 80, 0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.03); display: flex; flex-direction: column; height: 100%; overflow: hidden; }
+        .card-header { padding: 16px 24px; background: #fff7ed; border-bottom: 1px solid #fed7aa; display: flex; justify-content: space-between; align-items: center; flex-shrink: 0; }
+        .prompt-body { padding: 30px; overflow-y: auto; flex: 1; background-color: #fffcf8; transition: font-size 0.2s ease; }
+        .passage-box { background: white; padding: 24px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02); margin-bottom: 24px; position: relative; }
+        .exam-content { font-family: 'Merriweather', serif; font-weight: 300; font-size: 1.1rem; line-height: 2.0; color: #1e293b; text-align: justify; white-space: pre-wrap; }
+        .question-box { background: #f8fafc; padding: 16px; border-radius: 12px; border: 1px solid #f1f5f9; margin-bottom: 12px; }
+        .writing-area { width: 100%; height: 100%; padding: 24px; border: none; outline: none; resize: none; font-size: 1.1rem; line-height: 2.0; color: #334155; background: transparent; font-family: 'Merriweather', serif; background-image: linear-gradient(#f1f5f9 1px, transparent 1px); background-size: 100% 2.2rem; background-attachment: local; }
+        .footer-action { padding: 16px; border-top: 1px solid #f1f5f9; background: white; display: flex; justify-content: flex-end; flex-shrink: 0; }
+        .submit-btn { background: linear-gradient(135deg, #FF8F50, #FF5E62); color: white; padding: 12px 32px; border-radius: 50px; font-weight: 800; box-shadow: 0 4px 15px rgba(255, 143, 80, 0.3); transition: 0.2s; }
+        .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(255, 143, 80, 0.4); }
+        ::selection { background: #fed7aa; color: #431407; }
+        .highlight-yellow { background-color: #fef08a; border-bottom: 2px solid #facc15; }
+        .highlight-green { background-color: #bbf7d0; border-bottom: 2px solid #4ade80; }
+        .highlight-pink { background-color: #fbcfe8; border-bottom: 2px solid #f472b6; }
+        #highlight-menu { position: absolute; display: none; background: white; border-radius: 50px; box-shadow: 0 10px 25px rgba(0,0,0,0.15); padding: 6px 10px; z-index: 1000; gap: 8px; border: 1px solid #f3f4f6; animation: popIn 0.15s ease; }
+        .hl-btn { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); transition: transform 0.1s; }
+        .hl-btn:hover { transform: scale(1.2); }
+        @keyframes popIn { from { transform: scale(0.5) translateY(10px); opacity: 0; } to { transform: scale(1) translateY(0); opacity: 1; } }
+        .custom-modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(5px); z-index: 20000; justify-content: center; align-items: center; animation: fadeIn 0.2s; }
+        .modal-box { background: white; padding: 30px; border-radius: 24px; width: 90%; max-width: 400px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); transform: scale(0.9); animation: zoomIn 0.2s forwards; }
+        .modal-icon { font-size: 3rem; margin-bottom: 15px; }
+        .modal-actions { margin-top: 25px; display: flex; gap: 10px; justify-content: center; }
+        .modal-btn { flex: 1; padding: 12px; border-radius: 12px; font-weight: 700; transition: 0.2s; }
+        .popup-error .modal-icon { color: #ef4444; } .popup-error button { background: #ef4444; color: white; }
+        .popup-warning .modal-icon { color: #f59e0b; } .popup-warning button { background: #f59e0b; color: white; }
+        .popup-info .modal-icon { color: #3b82f6; } .popup-info button { background: #3b82f6; color: white; }
+        .loading-overlay { position: fixed; inset: 0; background: rgba(255,255,255,0.95); z-index: 9999; display: none; flex-direction: column; align-items: center; justify-content: center; }
+        .loader-robot { font-size: 4rem; color: var(--primary); animation: bounce 1s infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes zoomIn { from { transform: scale(0.9); } to { transform: scale(1); } }
+        .mobile-header { display: none; position: fixed; top: 0; left: 0; right: 0; height: 70px; background: white; z-index: 100; align-items: center; padding: 0 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        @media (max-width: 1024px) { body { overflow: auto; height: auto; } .mobile-header { display: flex; } .header-bar { display: none; } .main-content { padding: 80px 16px 20px; height: auto; } .workspace-grid { display: flex; flex-direction: column; height: auto; } .column-card { height: 600px; } }
+        #output-section { flex: 1; min-height: 0; display: none; }
+        #ai-correction-box { 
+            height: 100%; 
+            overflow-y: auto; 
+            padding: 0 20px; /* Quan trọng: Tạo khoảng hở 2 bên */
+            scroll-behavior: smooth;
+        }
+
+
+        /* --- GLOBAL SCROLLBAR --- */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(255, 143, 80, 0.05); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background-color: rgba(255, 143, 80, 0.3); border-radius: 10px; border: 2px solid transparent; background-clip: content-box; transition: background-color 0.3s ease; }
+        ::-webkit-scrollbar-thumb:hover { background-color: #FF8F50; border: 1px solid transparent; }
+        ::-webkit-scrollbar-button { display: none; }
+
+/* --- FULLSCREEN POPUP NEON SYNC --- */
+        .fs-modal-box {
+            background: white; 
+            padding: 45px 35px; 
+            border-radius: 32px; /* Bo góc cực đại như Stat Card */
+            width: 90%; 
+            max-width: 420px; 
+            text-align: center;
+            position: relative;
+            /* Hiệu ứng viền Neon mờ */
+            border: 2px solid rgba(255, 143, 80, 0.2);
+            /* Đổ bóng Glow đặc trưng */
+            box-shadow: 0 20px 60px rgba(255, 107, 107, 0.15), 0 0 30px rgba(255, 143, 80, 0.1);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        /* Icon mở rộng với Gradient cam đào */
+        .fs-icon-wrap {
+            width: 80px; height: 80px;
+            margin: 0 auto 25px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 3rem;
+            background: linear-gradient(135deg, #FF8F50 0%, #FF6B6B 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 8px 15px rgba(255, 107, 107, 0.3));
+        }
+
+        /* Nút bấm đồng bộ với phong cách Dashboard */
+        .btn-neon-fs {
+            width: 100%;
+            padding: 16px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #FF8F50 0%, #FF6B6B 100%);
+            color: white;
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-transform: none; /* Giữ chữ thường như ảnh mẫu */
+            box-shadow: 0 10px 25px rgba(255, 107, 107, 0.3);
+            transition: 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-neon-fs:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 107, 107, 0.5);
+            filter: brightness(1.1);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* --- CSS CHẤM CHỮA CỦA GIÁO VIÊN AI --- */
+        .text-bad { 
+            background-color: #fee2e2; /* Nền đỏ nhạt */
+            color: #dc2626; /* Chữ đỏ đậm */
+            text-decoration: line-through; /* Gạch ngang phần sai */
+            padding: 2px 4px;
+            border-radius: 4px;
+            margin-right: 4px;
+        }
+
+        .text-fix {
+            background-color: #fef9c3; /* Nền vàng nhạt */
+            color: #b45309; /* Chữ vàng đậm/cam */
+            font-weight: bold;
+            padding: 2px 4px;
+            border-radius: 4px;
+            border: 1px dashed #facc15;
+        }
+        
+        .text-good {
+            background-color: #dcfce7; /* Nền xanh nhạt */
+            color: #166534; /* Chữ xanh đậm */
+            font-style: italic;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+
+        /* --- GIAO DIỆN CHỮA BÀI CHI TIẾT (PRO) --- */
+        .paper-edit-box {
+            background-color: #fdfbf7; /* Màu giấy hơi ngà */
+            background-image: linear-gradient(#e5e7eb 1px, transparent 1px);
+            background-size: 100% 2.2rem; /* Tạo dòng kẻ tập */
+            background-attachment: local;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 2rem 2.5rem;
+            font-family: 'Merriweather', serif; /* Font giống sách/chữ viết */
+            font-size: 1.1rem;
+            line-height: 2.2rem;
+            color: #334155;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
+            overflow-x: hidden;
+            text-align: justify;
+        }
+        
+        /* Hiệu ứng gạch bỏ màu đỏ chuẩn */
+        .paper-edit-box del { 
+            text-decoration-thickness: 2px; 
+            text-decoration-color: #ef4444; 
+        }
+
+
+        /* --- GIAO DIỆN CÂU HỎI & Ô TRẢ LỜI ĐỌC HIỂU (ĐÃ SỬA LỖI SCROLL) --- */
+        .qa-block {
+            background: white;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+            transition: all 0.3s ease;
+        }
+        .qa-block:last-child {
+            margin-bottom: 0;
+        }
+        .qa-block:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px rgba(255, 143, 80, 0.15);
+            transform: translateY(-2px);
+        }
+        .qa-question {
+            padding: 16px 20px;
+            background: #eff6ff; 
+            border-bottom: 1px solid #bfdbfe;
+            color: #1e3a8a;
+            font-weight: 600;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+        .qa-answer {
+            width: 100%;
+            min-height: 120px;
+            padding: 20px;
+            border: none;
+            outline: none;
+            resize: vertical;
+            font-family: 'Merriweather', serif;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: #334155;
+            background: transparent;
+            background-image: linear-gradient(#f1f5f9 1px, transparent 1px);
+            background-size: 100% 1.8rem;
+            background-attachment: local;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="highlight-menu">
+        <button class="hl-btn bg-yellow-200" onclick="applyHighlight('highlight-yellow')" title="Vàng"></button>
+        <button class="hl-btn bg-green-200" onclick="applyHighlight('highlight-green')" title="Xanh"></button>
+        <button class="hl-btn bg-pink-200" onclick="applyHighlight('highlight-pink')" title="Hồng"></button>
+        <button class="hl-btn bg-gray-100 text-gray-500 flex items-center justify-center" onclick="removeHighlight()" title="Xóa"><i class="fas fa-eraser text-xs"></i></button>
+    </div>
+
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loader-robot"><i class="fas fa-robot"></i></div>
+    </div>
+
+    <div id="generic-popup" class="custom-modal">
+        <div class="modal-box">
+            <div id="popup-icon" class="modal-icon"><i class="fas fa-info-circle"></i></div>
+            <h3 id="popup-title" class="font-bold text-xl mb-2 text-gray-800">Thông báo</h3>
+            <p id="popup-message" class="text-gray-600">Nội dung thông báo...</p>
+            <div class="modal-actions"><button onclick="closePopup()" class="modal-btn hover:opacity-90">Đã hiểu</button></div>
+        </div>
+    </div>
+
+    <div id="short-essay-popup" class="custom-modal">
+        <div class="modal-box popup-warning">
+            <div class="modal-icon"><i class="fas fa-pen-nib"></i></div>
+            <h3 class="font-bold text-xl mb-2">Bài Quá Ngắn</h3>
+            <p class="text-gray-600">Bài làm cần ít nhất <strong>50 từ</strong> để AI chấm chính xác. Hãy viết thêm chút nữa nhé!</p>
+            <div class="modal-actions"><button onclick="document.getElementById('short-essay-popup').style.display='none'" class="modal-btn bg-orange-100 !text-white-600 hover:bg-orange-200">Viết tiếp</button></div>
+        </div>
+    </div>
+    
+<div id="fullscreen-popup" class="custom-modal" style="display: none; z-index: 40000; background: rgba(255, 245, 236, 0.7); backdrop-filter: blur(8px);">
+        <div class="fs-modal-box">
+            <div class="fs-icon-wrap">
+                <i class="fas fa-expand-arrows-alt"></i>
+            </div>
+            
+            <h3 class="text-2xl font-black text-gray-800 mb-2">Chế độ Làm bài thi</h3>
+            <p class="text-gray-500 leading-relaxed mb-8 px-4">Để đảm bảo sự tập trung cao nhất, hệ thống sẽ chuyển sang <b>Toàn màn hình</b>.</p>
+            
+            <div class="modal-actions">
+                <button onclick="enableFullscreen()" class="btn-neon-fs">Tiếp tục</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="mobile-header lg:hidden">
+        <a href="../dashboard/phongluyende.html" class="flex items-center gap-3 text-gray-600 hover:text-orange-500 transition active:scale-95">
+            <div class="w-9 h-9 rounded-full bg-gray-100 flex items-center justify-center shadow-sm border border-gray-200">
+                <i class="fas fa-arrow-left text-sm"></i>
+            </div>
+            <span class="font-bold text-gray-700 text-sm">Thoát</span>
+        </a>
+        
+        <div class="ml-auto bg-gray-900 text-white px-3 py-1 rounded text-xs font-bold font-mono" id="timer-mobile">120:00</div>
+    </div>
+
+    <div class="dashboard-container">
+        <div id="menu-placeholder"></div>
+        <main class="main-content">
+            <div class="header-bar hidden lg:flex">
+                <div class="flex items-center gap-4">
+                    <a href="../dashboard/phongluyende.html" class="w-10 h-10 rounded-xl bg-white border border-gray-200 flex items-center justify-center text-gray-500 hover:text-orange-500 transition shadow-sm"><i class="fas fa-arrow-left"></i></a>
+                    <h2 class="text-2xl font-black text-gray-800">Luyện đề đọc hiểu</h2>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div class="bg-white rounded-xl border border-gray-200 flex items-center p-1 shadow-sm">
+                        <span class="text-xs font-bold text-gray-400 pl-3 pr-2 uppercase">Cỡ đề:</span>
+                        <button onclick="adjustPromptSize(-1)" class="w-8 h-8 flex items-center justify-center hover:bg-gray-100 rounded text-gray-600"><i class="fas fa-minus text-xs"></i></button>
+                        <span class="w-px h-4 bg-gray-200 mx-1"></span>
+                        <button onclick="adjustPromptSize(1)" class="w-8 h-8 flex items-center justify-center hover:bg-gray-100 rounded text-gray-600"><i class="fas fa-plus text-xs"></i></button>
+                    </div>
+                    <button onclick="randomizeQuestion()" class="bg-white px-4 py-2 rounded-xl font-bold text-gray-600 hover:text-orange-600 border border-gray-200 text-sm shadow-sm flex gap-2 items-center"><i class="fas fa-sync-alt"></i> Đổi đề</button>
+                    <div class="bg-gray-900 text-white px-5 py-2 rounded-xl font-mono font-bold flex items-center gap-2 shadow-lg"><i class="fas fa-clock text-orange-400"></i> <span id="timer">30:00</span></div>
+                </div>
+            </div>
+
+            <div class="workspace-grid">
+                <div class="column-card">
+                    <div class="card-header">
+                        <div class="flex items-center gap-2"><span class="font-bold text-orange-600 uppercase text-xs tracking-widest bg-white px-3 py-1 rounded-full border border-orange-100"><i class="fas fa-book-open mr-1"></i> Ngữ liệu đọc hiểu</span><span class="text-[10px] text-gray-400 italic">(Bôi đen để Highlight)</span></div>
+                        <span id="exam-code" class="text-xs font-bold text-gray-400">LOADING...</span>
+                    </div>
+                    <div class="scrollable-content prompt-body" id="prompt-content">
+                        <div class="animate-pulse space-y-4"><div class="h-4 bg-gray-200 rounded w-3/4"></div><div class="h-4 bg-gray-200 rounded w-full"></div><div class="h-4 bg-gray-200 rounded w-5/6"></div></div>
+                    </div>
+                </div>
+
+                <div class="column-card relative">
+                    <div id="input-section" class="flex flex-col h-full">
+                        <div class="card-header bg-white">
+                            <span class="font-black text-xs text-gray-400 uppercase tracking-widest">BÀI LÀM CỦA BẠN</span>
+                            <div class="flex gap-2">
+                                <button onclick="triggerFileUpload()" class="text-xs font-bold text-blue-500 bg-blue-50 px-3 py-1 rounded hover:bg-blue-100 transition"><i class="fas fa-paperclip mr-1"></i> Tải file</button>
+                                <input type="file" id="file-upload" class="hidden" accept=".txt, .docx">
+                                <span id="word-count" class="text-xs font-bold text-gray-400 bg-gray-100 px-2 py-1 rounded">0 TỪ</span>
+                            </div>
+                        </div>
+                        <div id="dynamic-qa-container" class="flex-1 overflow-y-auto p-5 bg-[#fafaf9] custom-scrollbar" style="min-height: 0;">
+                        </div>
+                        <div class="footer-action"><button onclick="handleAISubmission()" class="submit-btn flex items-center gap-2"><span>NỘP BÀI</span> <i class="fas fa-paper-plane"></i></button></div>
+                    </div>
+                    <div id="output-section" class="hidden h-full flex-col">
+                        <div class="card-header bg-gray-900 border-none text-white"><span class="font-bold text-sm uppercase"><i class="fas fa-robot mr-2 text-orange-400"></i>Kết quả chấm</span><button onclick="resetExam()" class="text-xs bg-white/20 hover:bg-white/30 px-3 py-1 rounded transition">Làm lại</button></div>
+                        <div id="ai-correction-box" class="ai-result-view"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+<script type="module" src="../presence.js"></script>
+<script type="module" src="../check-maintenance.js"></script>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, serverTimestamp, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = { apiKey: "AIzaSyAJ9C2biYeiLPmhakzLZ4mEqfO9_VgPSZE", authDomain: "hopvan-9a648.firebaseapp.com", projectId: "hopvan-9a648", storageBucket: "hopvan-9a648.appspot.com", messagingSenderId: "429347196227", appId: "1:429347196227:web:917b8d019f0efd0f7833f6", measurementId: "G-1BG8PSRG0R" };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const API_URL = `/.netlify/functions/gemini-proxy`;
+    let questionsData = []; 
+    window.currentExamData = null;
+
+    // --- HELPER FUNCTIONS ---
+    window.showPopup = (title, message, type = 'info') => {
+        const modal = document.getElementById('generic-popup');
+        const box = modal.querySelector('.modal-box');
+        const icon = document.getElementById('popup-icon');
+        box.classList.remove('popup-error', 'popup-warning', 'popup-info');
+        document.getElementById('popup-title').innerText = title;
+        document.getElementById('popup-message').innerText = message;
+        if (type === 'error') { box.classList.add('popup-error'); icon.innerHTML = '<i class="fas fa-exclamation-circle"></i>'; } 
+        else if (type === 'warning') { box.classList.add('popup-warning'); icon.innerHTML = '<i class="fas fa-exclamation-triangle"></i>'; } 
+        else { box.classList.add('popup-info'); icon.innerHTML = '<i class="fas fa-info-circle"></i>'; }
+        modal.style.display = 'flex';
+    };
+    window.closePopup = () => document.getElementById('generic-popup').style.display = 'none';
+
+    let promptFontSize = 17;
+    window.adjustPromptSize = (amount) => {
+        promptFontSize += amount;
+        if(promptFontSize < 14) promptFontSize = 14;
+        if(promptFontSize > 26) promptFontSize = 26;
+        document.querySelector('.prompt-body').style.fontSize = `${promptFontSize}px`;
+        document.querySelectorAll('.exam-content').forEach(el => el.style.fontSize = `${promptFontSize}px`);
+    };
+
+    // --- LOAD DATA ---
+    async function loadQuestions() {
+        try {
+            const querySnapshot = await getDocs(collection(db, "reading_bank"));
+            questionsData = [];
+            querySnapshot.forEach(doc => questionsData.push({ id: doc.id, ...doc.data() }));
+            if (questionsData.length === 0) {
+                document.getElementById('prompt-content').innerHTML = `<div class="text-center py-10 text-gray-400">Kho đề trống.</div>`;
+                return;
+            }
+            randomizeQuestion();
+        } catch (e) {
+            console.error("Lỗi:", e);
+            showPopup("Lỗi Kết Nối", "Không thể tải đề thi: " + e.message, "error");
+        }
+    }
+
+    // --- RENDER EXAM (CHIA HAI CỘT) ---
+    window.randomizeQuestion = () => {
+        if (!questionsData || questionsData.length === 0) return;
+        const q = questionsData[Math.floor(Math.random() * questionsData.length)];
+        window.currentExamData = q;
+        document.getElementById('exam-code').innerText = `MÃ: ${q.id.slice(0, 6).toUpperCase()}`;
+        
+        setupHighlightEvent();
+        
+        // 1. RENDER CỘT TRÁI (CHỈ NGỮ LIỆU)
+        document.getElementById('prompt-content').innerHTML = `
+            <div id="reading-passage" class="relative pb-10">
+                <div class="mb-4">
+                    <h3 class="font-bold text-lg text-gray-800 mb-4 border-b pb-2">${q.title || "Văn bản Đọc Hiểu"}</h3>
+                    <div class="passage-box shadow-sm">
+                        <div class="exam-content highlight-text" id="text-content">${q.text || "Đang cập nhật..."}</div>
+                    </div>
+                </div>
+            </div>`;
+            
+        // 2. RENDER CỘT PHẢI (CÂU HỎI VÀ Ô TRẢ LỜI)
+        const qaContainer = document.getElementById('dynamic-qa-container');
+        if (qaContainer) {
+            qaContainer.innerHTML = (q.questions || []).map((item, idx) => `
+                <div class="qa-block">
+                    <div class="qa-question">
+                        <span class="font-black text-orange-500 uppercase text-xs mr-2 px-2 py-1 bg-white rounded-md shadow-sm">Câu ${idx + 1}</span>
+                        ${item.q}
+                    </div>
+                    <textarea class="qa-answer student-answer-field" data-q-index="${idx + 1}" placeholder="Nhập câu trả lời của bạn cho Câu ${idx + 1}..."></textarea>
+                </div>
+            `).join('');
+        }
+
+        promptFontSize = 17;
+        document.querySelector('.prompt-body').style.fontSize = `17px`;
+        setTimeout(setupHighlightEvent, 100);
+        updateTotalWordCount(); // Reset bộ đếm từ
+    };
+
+    // --- HIGHLIGHT (FIX DOM) ---
+    function setupHighlightEvent() {
+        const container = document.getElementById('reading-passage');
+        const menu = document.getElementById('highlight-menu');
+        if(!container || !menu) return;
+        container.onmouseup = () => {
+            setTimeout(() => {
+                const sel = window.getSelection();
+                if (sel.toString().trim().length > 0 && container.contains(sel.anchorNode)) {
+                    const rect = sel.getRangeAt(0).getBoundingClientRect();
+                    menu.style.top = `${rect.top + window.scrollY - 45}px`;
+                    menu.style.left = `${rect.left + (rect.width / 2) - 60}px`;
+                    menu.style.display = 'flex';
+                } else { menu.style.display = 'none'; }
+            }, 10);
+        };
+        document.onmousedown = (e) => { if(!menu.contains(e.target) && !container.contains(e.target)) menu.style.display = 'none'; };
+    }
+    window.applyHighlight = (cls) => {
+        try {
+            const sel = window.getSelection();
+            if (!sel.rangeCount) return;
+            const span = document.createElement('span');
+            span.className = cls;
+            sel.getRangeAt(0).surroundContents(span);
+            sel.removeAllRanges();
+            document.getElementById('highlight-menu').style.display = 'none';
+        } catch(e) { showPopup("Chú ý", "Không thể tô đè hoặc kéo qua nhiều đoạn văn!", "warning"); }
+    };
+    window.removeHighlight = () => {
+        const sel = window.getSelection();
+        if (!sel.rangeCount) return;
+        let node = sel.anchorNode;
+        if (node.nodeType === 3) node = node.parentElement;
+        if (node.tagName === 'SPAN' && node.className.includes('highlight-')) {
+            node.replaceWith(document.createTextNode(node.innerText));
+            document.getElementById('highlight-menu').style.display = 'none';
+            sel.removeAllRanges();
+        }
+    };
+
+    // --- 1. RENDER KẾT QUẢ AI CHI TIẾT & THẨM MỸ ---
+    window.renderAIResult = function(result) {
+        document.getElementById('input-section').classList.add('hidden');
+        const out = document.getElementById('output-section');
+        out.style.display = 'flex';
+        out.classList.remove('hidden');
+        out.classList.add('flex-col', 'h-full');
+
+        const humanScore = parseInt(result.human_score) || 100;
+        const barColor = humanScore > 75 ? '#22c55e' : (humanScore > 50 ? '#f59e0b' : '#ef4444');
+
+        // Hàm hỗ trợ render mảng thành list
+        const renderList = (data, icon, colorClass, textClass) => {
+            if (!data || data.length === 0) return `<div class="text-gray-400 italic text-sm">Không có ghi nhận.</div>`;
+            let arr = Array.isArray(data) ? data : data.split('<br>').filter(x => x.trim() !== '');
+            return arr.map(item => `<div class="flex gap-3 mb-3 items-start"><i class="fas ${icon} mt-1 ${colorClass} shrink-0"></i><span class="${textClass} leading-relaxed">${item}</span></div>`).join('');
+        };
+
+        const html = `
+            <div class="result-container space-y-6 max-w-5xl mx-auto pb-12 w-full custom-scrollbar" style="font-family: 'Plus Jakarta Sans', sans-serif; padding: 20px;">
+                
+                <div class="bg-white rounded-3xl p-6 md:p-8 border border-orange-100 shadow-[0_10px_40px_rgba(255,143,80,0.1)] flex flex-col md:flex-row gap-8 items-center mt-4">
+                    <div class="shrink-0 relative w-36 h-36 rounded-full bg-orange-50 border-[8px] border-orange-400 flex flex-col items-center justify-center shadow-inner">
+                        <div class="text-center z-10 flex flex-col items-center">
+                            <div class="text-5xl font-black bg-gradient-to-br from-orange-500 to-red-600 -webkit-background-clip-text text-transparent bg-clip-text leading-none flex items-baseline">
+                                ${result.reading_score}<span class="text-xl text-gray-400 ml-1">/4.0</span>
+                            </div>
+                            <span class="text-[10px] font-black text-orange-400 uppercase mt-2 tracking-widest">Đọc Hiểu</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex-1 text-center md:text-left">
+                        <h3 class="text-xl font-black text-gray-800 mb-3 uppercase flex items-center gap-2 justify-center md:justify-start">
+                            <i class="fas fa-comment-dots text-orange-500 text-2xl"></i> Nhận xét tổng quan
+                        </h3>
+                        <p class="text-gray-600 text-[1.05rem] leading-relaxed font-medium">
+                            ${result.general_comment || 'Bài làm đã được AI chấm hoàn tất.'}
+                        </p>
+                        <div class="mt-3 inline-block px-4 py-1.5 bg-blue-50 text-blue-700 rounded-xl text-[13px] font-bold border border-blue-100">
+                            <i class="fas fa-tasks mr-1"></i> ${result.detailed_breakdown || "Phân tích điểm thành phần"}
+                        </div>
+                        <div class="mt-2 block">
+                            ${result.confidence_level ? `<div class="inline-flex items-center px-3 py-1 bg-gray-100 text-gray-600 rounded-lg text-xs font-bold border border-gray-200 mt-2"><i class="fas fa-shield-alt text-orange-500 mr-2"></i> Độ tự tin AI: ${result.confidence_level}</div>` : ''}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="text-[10px] font-black text-gray-400 uppercase tracking-widest">Độ chân thực (AI Check)</span>
+                        <span class="font-bold text-sm" style="color:${barColor}">${humanScore}%</span>
+                    </div>
+                    <div class="h-2 bg-gray-100 rounded-full overflow-hidden">
+                        <div style="width:${humanScore}%; background:${barColor}" class="h-full"></div>
+                    </div>
+                    ${result.ai_comment ? `<p class="text-xs text-gray-400 mt-3 italic font-medium leading-relaxed">${result.ai_comment}</p>` : ''}
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-3xl p-6 md:p-8 border border-green-100 shadow-sm relative overflow-hidden">
+                        <div class="absolute -top-4 -right-4 p-4 opacity-10 text-8xl text-green-500"><i class="fas fa-check-circle"></i></div>
+                        <h4 class="text-green-700 font-black text-sm uppercase tracking-wider mb-5 flex items-center gap-2 relative z-10">
+                            <i class="fas fa-star text-green-500 text-lg"></i> Điểm đã làm tốt
+                        </h4>
+                        <div class="text-[0.95rem] text-green-800 font-medium leading-relaxed relative z-10 space-y-3">
+                             ${renderList(result.strengths, 'fa-check', 'text-green-500', 'text-green-800')}
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-red-50 to-rose-50 rounded-3xl p-6 md:p-8 border border-red-100 shadow-sm relative overflow-hidden">
+                        <div class="absolute -top-4 -right-4 p-4 opacity-10 text-8xl text-red-500"><i class="fas fa-exclamation-circle"></i></div>
+                        <h4 class="text-red-700 font-black text-sm uppercase tracking-wider mb-5 flex items-center gap-2 relative z-10">
+                            <i class="fas fa-tools text-red-500 text-lg"></i> Cần khắc phục
+                        </h4>
+                        <div class="text-[0.95rem] text-red-800 font-medium leading-relaxed relative z-10 space-y-3">
+                             ${renderList(result.weaknesses, 'fa-times', 'text-red-500', 'text-red-800')}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-white rounded-3xl border border-gray-200 shadow-sm overflow-hidden">
+                    <div class="bg-slate-50 border-b border-gray-100 p-5 md:p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <h3 class="text-slate-800 font-black text-sm uppercase tracking-wider flex items-center gap-3">
+                            <div class="w-10 h-10 bg-orange-100 text-orange-500 rounded-xl flex items-center justify-center text-lg"><i class="fas fa-highlighter"></i></div> 
+                            Bài chữa chi tiết
+                        </h3>
+                        <div class="flex flex-wrap gap-3 text-[11px] font-bold bg-white px-4 py-2 rounded-xl shadow-sm border border-gray-100">
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-red-100 border border-red-200"></span> Gạch bỏ / Lỗi sai</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-blue-100 border border-blue-200"></span> Gợi ý sửa / Thêm ý</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-yellow-100 border border-yellow-200"></span> Khen ngợi</span>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-10 bg-white">
+                        <div class="paper-edit-box text-gray-800 text-[1.1rem] leading-[2.2rem]">
+                            ${result.detailed_edit || result.correction_html || "Không có phản hồi chi tiết."}
+                        </div>
+                    </div>
+                </div>
+
+                ${result.orientation ? `
+                <div class="bg-slate-900 text-white p-8 md:p-10 rounded-3xl shadow-xl relative overflow-hidden mt-8">
+                    <div class="absolute -right-10 -bottom-10 opacity-5 text-9xl text-white"><i class="fas fa-compass"></i></div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-orange-500/20 text-orange-400 rounded-xl flex items-center justify-center text-xl"><i class="fas fa-lightbulb"></i></div>
+                        <span class="text-sm font-black uppercase tracking-widest text-orange-400">Định hướng kĩ năng</span>
+                    </div>
+                    <p class="text-gray-300 font-medium leading-relaxed relative z-10 text-[1.05rem]">${result.orientation}</p>
+                </div>` : ''}
+
+            </div>
+        `;
+        document.getElementById('ai-correction-box').innerHTML = html;
+    };
+
+    // --- HÀM LẤY API KEY TỪ FIRESTORE ĐỂ LUÂN PHIÊN (ROTATION) ---
+    async function getRandomGroqKey() {
+        try {
+            const cachedKeys = sessionStorage.getItem('hopvan_cached_groq_keys');
+            let keys = [];
+
+            if (cachedKeys) {
+                keys = JSON.parse(cachedKeys);
+            } else {
+                const url = `https://firestore.googleapis.com/v1/projects/hopvan-9a648/databases/(default)/documents/system_settings/api_keys?t=${Date.now()}`;
+            
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                if (data.error) {
+                    console.error("Firebase REST Error:", data.error.message);
+                    if (data.error.code === 403) throw new Error("Chưa cấp quyền Đọc (read) cho bảng api_keys trong Firestore Rules.");
+                    if (data.error.code === 429) {
+                        const msg = "Đã hết lượt sử dụng tính năng AI của ngày hôm nay (vượt quá giới hạn dữ liệu miễn phí). Vui lòng trở lại vào ngày mai!";
+                        if (typeof window.showPopup === 'function') {
+                            window.showPopup("Hết lượt sử dụng", msg, "warning");
+                        } else {
+                            const overlay = document.createElement('div');
+                            overlay.style.cssText = "position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);backdrop-filter:blur(4px);z-index:999999;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.3s ease;";
+                            const box = document.createElement('div');
+                            box.style.cssText = "background:white;padding:24px;border-radius:16px;max-width:400px;width:90%;text-align:center;box-shadow:0 10px 25px rgba(0,0,0,0.2);transform:translateY(20px);transition:all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);";
+                            box.innerHTML = `
+                                <div style="width:60px;height:60px;background:#FEF2F2;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;">
+                                    <i class="fas fa-exclamation-triangle" style="font-size:28px;color:#EF4444;"></i>
+                                </div>
+                                <h3 style="margin:0 0 8px;font-size:20px;font-weight:700;color:#1F2937;font-family:sans-serif;">Hết lượt sử dụng</h3>
+                                <p style="margin:0 0 24px;font-size:14px;color:#4B5563;line-height:1.5;font-family:sans-serif;">${msg}</p>
+                                <button style="background:#EF4444;color:white;border:none;padding:10px 24px;border-radius:8px;font-weight:600;font-size:14px;cursor:pointer;transition:background 0.2s;width:100%;" onmouseover="this.style.background='#DC2626'" onmouseout="this.style.background='#EF4444'">Đã Hiểu</button>
+                            `;
+                            overlay.appendChild(box);
+                            document.body.appendChild(overlay);
+                            requestAnimationFrame(() => { overlay.style.opacity = '1'; box.style.transform = 'translateY(0)'; });
+                            const closeBtn = box.querySelector('button');
+                            const close = () => { overlay.style.opacity = '0'; box.style.transform = 'translateY(20px)'; setTimeout(() => overlay.remove(), 300); };
+                            closeBtn.onclick = close;
+                            overlay.onclick = (e) => { if (e.target === overlay) close(); };
+                        }
+                        throw new Error(msg);
+                    }
+                    throw new Error(data.error.message);
+                }
+
+                const keysArray = data?.fields?.groq_keys?.arrayValue?.values;
+                if (keysArray && keysArray.length > 0) {
+                    keys = keysArray.map(k => k.stringValue).filter(Boolean);
+                    if (keys.length > 0) {
+                        sessionStorage.setItem('hopvan_cached_groq_keys', JSON.stringify(keys));
+                    }
+                }
+            }
+            
+            if (keys.length > 0) {
+                return keys[Math.floor(Math.random() * keys.length)];
+            }
+            
+            return null;
+        } catch (error) {
+            console.error("Lỗi khi lấy Groq API Key:", error);
+            throw error;
+        }
+    }
+
+    // --- 2. XỬ LÝ NỘP BÀI (GỘP ĐÁP ÁN TỪ NHIỀU Ô CHUẨN XÁC) ---
+    window.handleAISubmission = async () => {
+        // Thu thập toàn bộ câu trả lời
+        const answerFields = document.querySelectorAll('.student-answer-field');
+        let content = "";
+        let totalWords = 0;
+
+        answerFields.forEach(field => {
+            const val = field.value.trim();
+            const qIndex = field.getAttribute('data-q-index');
+            if (val) {
+                content += `[Câu ${qIndex}]: ${val}\n\n`;
+                totalWords += val.split(/\s+/).filter(x => x).length;
+            }
+        });
+
+        // Đọc hiểu ngắn hơn NLVH nên chỉ cần kiểm tra >= 30 từ
+        if(totalWords < 30) { 
+            document.getElementById('short-essay-popup').style.display = 'flex'; 
+            document.querySelector('#short-essay-popup p').innerHTML = 'Tổng số từ các câu trả lời cần ít nhất <strong>30 từ</strong> để AI chấm chính xác. Hãy viết thêm nhé!';
+            return; 
+        }
+
+        const loading = document.getElementById('loading-overlay');
+        loading.style.display = 'flex';
+        clearInterval(timerInterval); // Dừng đồng hồ ngay khi nộp
+
+        const q = window.currentExamData;
+        if (!q) {
+            showPopup("Lỗi", "Dữ liệu đề bị trống. Hãy reload trang.", "error");
+            loading.style.display = 'none'; return;
+        }
+
+        try {
+            const promptResponse = await fetch('prompts.json'); 
+            const promptData = await promptResponse.json();
+            
+            // Khử mã độc và escape string
+            const safe = (str) => {
+                if (!str) return 'Không có';
+                if (Array.isArray(str)) str = str.join(' | ');
+                return String(str).replace(/"/g, "'").replace(/\n/g, '<br>').replace(/\\/g, "/");
+            };
+            
+            let systemPrompt = promptData.de_doc_hieu; // Gọi đúng Prompt Đọc Hiểu
+            
+            // Convert mảng câu hỏi đọc hiểu thành chuỗi để đưa vào Prompt
+            const questionsString = q.questions ? q.questions.map((item, i) => `Câu ${i+1}: ${item.q}`).join(' | ') : 'Không có';
+
+            systemPrompt = systemPrompt
+                .split('{{DOC_HIEU}}').join(safe(q.text))
+                .split('{{CAU_HOI}}').join(safe(questionsString))
+                .split('{{BAI_LAM}}').join(safe(content));
+
+            // Thêm lệnh ép JSON cho hệ thống và nhắc nhở chấm trên thang 4.0
+            systemPrompt += "\n\n[LƯU Ý KỸ THUẬT QUAN TRỌNG]: Bắt buộc trả về kết quả dưới định dạng JSON hợp lệ. Đề đọc hiểu này được chấm trên thang điểm tối đa là 4.0 điểm.";
+
+            // 1. LẤY API KEY ĐỘNG TỪ FIREBASE
+            const apiKey = await getRandomGroqKey();
+            if (!apiKey) {
+                throw new Error("Hệ thống chưa được cấu hình API Key. Vui lòng liên hệ Admin.");
+            }
+
+            // 2. GỌI TRỰC TIẾP API GROQ
+            const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+                method: 'POST',
+                headers: { 
+                    'Authorization': `Bearer ${apiKey}`,
+                    'Content-Type': 'application/json' 
+                },
+                body: JSON.stringify({ 
+                    model: "openai/gpt-oss-120b",
+                    messages: [
+                        { role: "system", content: systemPrompt },
+                        { role: "user", content: `[BÀI LÀM CỦA HỌC SINH]\n${safe(content)}` }
+                    ],
+                    temperature: 0.3,
+                    max_completion_tokens: 2048,
+                    reasoning_effort: "medium", 
+                    response_format: { type: "json_object" } 
+                }) 
+            });
+
+            if (!res.ok) {
+                const errData = await res.json();
+                console.error("Groq Error:", errData);
+                if (res.status === 429) throw new Error("Hệ thống đang quá tải request, vui lòng thử lại sau giây lát.");
+                if (res.status === 401) throw new Error("API Key không hợp lệ hoặc đã bị khóa.");
+                throw new Error("Lỗi kết nối máy chủ AI.");
+            }
+
+            const data = await res.json();
+            if (!data.choices || !data.choices[0] || !data.choices[0].message) throw new Error("NO_CONTENT");
+
+            let rawText = data.choices[0].message.content;
+            
+            rawText = rawText.replace(/[`]{3}json/g, "").replace(/[`]{3}/g, "").trim();
+            const firstBrace = rawText.indexOf('{');
+            const lastBrace = rawText.lastIndexOf('}');
+            if (firstBrace !== -1 && lastBrace !== -1) rawText = rawText.substring(firstBrace, lastBrace + 1);
+            
+            // Diệt ký tự ẩn
+            rawText = rawText.replace(/[\u0000-\u0019]+/g,"");
+            const result = JSON.parse(rawText);
+
+            // BƯỚC 1: KIỂM TRA HÀNG RÀO BẢO VỆ
+            if (result.is_valid === false) {
+                showPopup("Bài làm không hợp lệ", result.message || "Phát hiện nội dung chống phá, spam. Hệ thống từ chối chấm!", "error");
+                loading.style.display = 'none';
+                return;
+            }
+
+            // Bắt lỗi điểm số thang 4.0
+            let safeScore = parseFloat(result.reading_score);
+            if (isNaN(safeScore)) safeScore = 0;
+            if (safeScore > 4) safeScore = 4.0;
+            
+            result.reading_score = safeScore;
+            result.human_score = parseInt(result.human_score) || 100;
+            
+            renderAIResult(result);
+
+            // LƯU DB ĐẦY ĐỦ TRƯỜNG DỮ LIỆU ĐỌC HIỂU
+            if (auth.currentUser) {
+                await addDoc(collection(db, "exam_history"), {
+                    userId: auth.currentUser.uid,
+                    userName: auth.currentUser.displayName || auth.currentUser.email.split('@')[0],
+                    examId: q.id || "READING_COMP",
+                    prompt: q.title || "Đề Đọc Hiểu", 
+                    essay: content,
+                    
+                    score: result.reading_score, // Lưu vào field 'score' để lịch sử hiển thị đồng bộ
+                    human_score: result.human_score,
+                    detailed_breakdown: result.detailed_breakdown || "",
+                    ai_comment: result.ai_comment || "",
+                    general_comment: result.general_comment || "",
+                    strengths: result.strengths || [],
+                    weaknesses: result.weaknesses || [], // Lưu mảng lỗi
+                    
+                    detailed_edit: result.detailed_edit || "", 
+                    feedback: result.detailed_edit || result.correction_html || "",
+                    orientation: result.orientation || "",
+                    confidence_level: result.confidence_level || "Không xác định", // Lưu độ tự tin
+                    
+                    timestamp: serverTimestamp() 
+                });
+            }
+        } catch(e) { 
+            console.error(e); 
+            let msg = "Có lỗi xảy ra, vui lòng thử lại!";
+            if (e.message.includes("Hệ thống đang quá tải") || e.message.includes("API Key")) msg = e.message;
+            if (e.name === "SyntaxError") msg = "Dữ liệu AI trả về bị lỗi cấu trúc. Vui lòng bấm nộp lại!";
+            showPopup("Lỗi AI", msg, "error");
+        } finally { 
+            loading.style.display = 'none'; 
+        }
+    };
+
+    window.resetExam = () => {
+        document.getElementById('input-section').classList.remove('hidden');
+        document.getElementById('output-section').classList.add('hidden');
+        document.getElementById('output-section').style.display = 'none';
+        
+        // Reset timer khi bấm làm lại
+        timeLeft = 1800; // 30 phút
+        startTimer();
+    };
+
+    // --- 3. ĐÃ FIX GLOBAL TIMER INTERVAL ---
+    let timerInterval;
+    let timeLeft = 1800; // Đọc hiểu thường 30 phút
+    function startTimer() { 
+        clearInterval(timerInterval); // Đảm bảo xóa timer cũ nếu có
+        timerInterval = setInterval(() => { 
+            if(timeLeft > 0) { 
+                timeLeft--; 
+                const m = Math.floor(timeLeft / 60); 
+                const s = timeLeft % 60; 
+                const timeStr = `${Math.floor(m/60)}:${(m%60).toString().padStart(2,'0')}:${s.toString().padStart(2,'0')}`;
+                document.getElementById('timer').innerText = timeStr; 
+                if(document.getElementById('timer-mobile')) document.getElementById('timer-mobile').innerText = timeStr; 
+            } else if (timeLeft === 0) { 
+                timeLeft = -1; 
+                showPopup("Hết Giờ", "Đã hết thời gian làm bài Đọc Hiểu!", "warning"); 
+            } 
+        }, 1000); 
+    }
+
+    onAuthStateChanged(auth, u => { if(u) { startTimer(); loadQuestions(); } else window.location.href="../log.html"; });
+    document.getElementById('file-upload').addEventListener('change', (e) => { const f = e.target.files[0]; if(!f) return; const r = new FileReader(); if(f.name.endsWith('.docx')) { r.onload = (ev) => mammoth.extractRawText({arrayBuffer: ev.target.result}).then(res => document.getElementById('student-essay').value = res.value); r.readAsArrayBuffer(f); } else showPopup("Lỗi", "Chỉ nhận file .docx", "error"); });
+    // --- ĐẾM TỪ TỔNG HỢP ---
+    window.updateTotalWordCount = () => {
+        const textareas = document.querySelectorAll('.student-answer-field');
+        let totalWords = 0;
+        textareas.forEach(ta => {
+            totalWords += ta.value.trim().split(/\s+/).filter(x => x).length;
+        });
+        document.getElementById('word-count').innerText = `${totalWords} TỪ`;
+    };
+
+    // Lắng nghe sự kiện gõ phím trên container
+    const qaContainerNode = document.getElementById('dynamic-qa-container');
+    if (qaContainerNode) {
+        qaContainerNode.addEventListener('input', (e) => {
+            if (e.target.classList.contains('student-answer-field')) {
+                updateTotalWordCount();
+            }
+        });
+
+        // --- CHỐNG COPY PASTE (ANTI CHEAT) ---
+        qaContainerNode.addEventListener('paste', (e) => {
+            if (e.target.classList.contains('student-answer-field')) {
+                e.preventDefault();
+                showPopup("Chế độ Luyện Tập", "Vui lòng tự gõ bài để rèn luyện tư duy.\nHệ thống không cho phép Copy-Paste.", "warning");
+            }
+        });
+
+        ['copy', 'cut', 'drop', 'contextmenu'].forEach(evt => {
+            qaContainerNode.addEventListener(evt, (e) => {
+                if (e.target.classList.contains('student-answer-field')) e.preventDefault();
+            });
+        });
+    }
+
+// --- FULLSCREEN LOGIC ---
+
+// --- FIX LỖI VĂNG TRÌNH DUYỆT KHI TẢI FILE TRONG FULLSCREEN ---
+    window.triggerFileUpload = () => {
+        // Kiểm tra xem trình duyệt có đang ở chế độ toàn màn hình không
+        if (document.fullscreenElement || document.webkitFullscreenElement || document.msFullscreenElement) {
+            
+            // 1. Chủ động thoát toàn màn hình một cách an toàn
+            if (document.exitFullscreen) {
+                document.exitFullscreen();
+            } else if (document.webkitExitFullscreen) { 
+                document.webkitExitFullscreen();
+            } else if (document.msExitFullscreen) { 
+                document.msExitFullscreen();
+            }
+            
+            // 2. Đợi 400ms cho hiệu ứng thu nhỏ màn hình chạy xong rồi mới mở hộp thoại File
+            setTimeout(() => {
+                document.getElementById('file-upload').click();
+            }, 400);
+            
+        } else {
+            // Nếu không ở chế độ toàn màn hình thì mở bình thường
+            document.getElementById('file-upload').click();
+        }
+    };
+
+    // Hàm kích hoạt toàn màn hình
+    window.enableFullscreen = () => {
+        const elem = document.documentElement;
+        if (elem.requestFullscreen) {
+            elem.requestFullscreen();
+        } else if (elem.webkitRequestFullscreen) { /* Safari */
+            elem.webkitRequestFullscreen();
+        } else if (elem.msRequestFullscreen) { /* IE11 */
+            elem.msRequestFullscreen();
+        }
+        // Ẩn popup sau khi bật
+        document.getElementById('fullscreen-popup').style.display = 'none';
+    };
+
+    // Tự động hiện popup khi tải trang
+    window.addEventListener('load', () => {
+        // Chỉ hiện nếu chưa ở chế độ fullscreen
+        if (!document.fullscreenElement) {
+            setTimeout(() => {
+                document.getElementById('fullscreen-popup').style.display = 'flex';
+            }, 500); // Delay nhẹ 0.5s để mượt hơn
+        }
+    });
+
+    // Lắng nghe sự kiện thoát fullscreen (tùy chọn: hiện lại popup nếu thoát ra)
+    document.addEventListener('fullscreenchange', () => {
+        if (!document.fullscreenElement) {
+            // Nếu người dùng thoát fullscreen, có thể hiện lại thông báo hoặc cảnh báo (tuỳ ý)
+            // console.log("Đã thoát chế độ toàn màn hình");
+        }
+    });
+
+// --- CHỐNG COPY PASTE (ANTI CHEAT) ---
+    const essayArea = document.getElementById('student-essay');
+
+    if (essayArea) {
+        // 1. Chặn hành động Dán (Paste)
+        essayArea.addEventListener('paste', (e) => {
+            e.preventDefault(); // Ngăn chặn hành động dán
+            showPopup("Chế độ Luyện Tập", "Vui lòng tự gõ bài để rèn luyện tư duy.\nHệ thống không cho phép Copy-Paste.", "warning");
+        });
+
+        // 2. Chặn hành động Sao chép & Cắt (Copy & Cut) - Để tránh copy đề hoặc bài ra ngoài
+        essayArea.addEventListener('copy', (e) => e.preventDefault());
+        essayArea.addEventListener('cut', (e) => e.preventDefault());
+
+        // 3. Chặn Kéo thả text vào ô (Drop)
+        essayArea.addEventListener('drop', (e) => e.preventDefault());
+
+        // 4. (Tuỳ chọn) Chặn Menu chuột phải trong ô nhập liệu
+        essayArea.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+        });
+    }
+</script>
+
+<script type="text/javascript">
+    // 1. Chặn Chuột phải (Để ẩn menu "Inspect/Kiểm tra" và "View Source/Xem nguồn")
+    document.addEventListener('contextmenu', function(e) {
+        e.preventDefault();
+        // Không hiện thông báo gì cả để trải nghiệm mượt mà hơn
+    });
+
+    // 2. Chặn các phím tắt Developer Tools
+    document.addEventListener('keydown', function(e) {
+        // Chặn F12
+        if (e.key === 'F12' || e.keyCode === 123) {
+            e.preventDefault();
+            return false;
+        }
+
+        // Chặn các tổ hợp phím Ctrl + ...
+        if (e.ctrlKey) {
+            switch (e.key.toLowerCase()) {
+                case 'u': // Chặn Ctrl + U (Xem source code)
+                case 's': // Chặn Ctrl + S (Lưu trang web)
+                case 'p': // Chặn Ctrl + P (In trang web - thường hiện code)
+                // Lưu ý: KHÔNG chặn 'c' (Copy) và 'a' (Select All)
+                    e.preventDefault();
+                    return false;
+            }
+
+            // Chặn Ctrl + Shift + ... (Các phím mở DevTools)
+            if (e.shiftKey) {
+                switch (e.key.toLowerCase()) {
+                    case 'i': // Inspect Element
+                    case 'j': // Console
+                    case 'c': // Element Inspector
+                        e.preventDefault();
+                        return false;
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>

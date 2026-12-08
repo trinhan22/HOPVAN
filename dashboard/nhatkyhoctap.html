@@ -1,1 +1,785 @@
-<!doctype html> <html lang=vi> <head> <meta charset=UTF-8> <meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"> <title>HopVan - Nhật Ký Học Tập</title> <meta property=og:title content="HOPVAN - Nền Tảng Học & Luyện Thi Ngữ Văn"> <meta property=og:description content="Nền tảng học tập Ngữ Văn tích hợp AI – hỗ trợ tự học thông minh, phân tích tác phẩm, luyện viết hiệu quả."> <meta property=og:image content=https://hopvan.info.vn/panel-final.webp> <meta property=og:url content=https://hopvan.info.vn> <meta property=og:type content=article> <link rel=icon href=https://hopvan.info.vn/LOGO.WEBP> <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel=stylesheet> <link rel=stylesheet href=https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css> <script src=https://cdn.tailwindcss.com></script> <script src=https://cdn.jsdelivr.net/npm/chart.js></script> <script>tailwind.config={darkMode:"class"}</script> <style>:root{--primary:#FF8F50;--primary-gradient:linear-gradient(135deg, #FF8F50, #FF5E62);--sidebar-width:280px;--color-reading:#3b82f6;--color-nlxh:#10b981;--color-nlvh:#f59e0b;--color-lang:#8b5cf6;--bg-body:#FFF9F5;--bg-glass:rgba(255, 255, 255, 0.6);--bg-card:rgba(255, 255, 255, 0.95);--bg-card-hover:#FFFFFF;--bg-map-node:#FFFFFF;--bg-map-active:#FFF0E5;--bg-map-completed:#F0FDF4;--border-ui:#F1F5F9;--border-map:#E2E8F0;--text-heading:#1E293B;--text-body:#475569;--text-muted:#94A3B8;--shadow-card:0 15px 35px -5px rgba(0,0,0,0.03);--shadow-hover:0 25px 50px -12px rgba(255, 143, 80, 0.25)}html.dark{--bg-body:#0B1120;--bg-glass:rgba(17, 24, 39, 0.7);--bg-card:#111827;--bg-card-hover:#1F2937;--bg-map-node:#111827;--bg-map-active:#1F2937;--bg-map-completed:rgba(34, 197, 94, 0.15);--border-ui:#1F2937;--border-map:#1F2937;--text-heading:#F8FAFC;--text-body:#CBD5E1;--text-muted:#94A3B8;--shadow-card:0 15px 35px -5px rgba(0,0,0,0.4);--shadow-hover:0 25px 50px -12px rgba(255, 143, 80, 0.15)}*{margin:0;padding:0;box-sizing:border-box;font-family:'Plus Jakarta Sans',sans-serif;transition:background-color .4s ease,border-color .4s ease,color .4s ease,box-shadow .4s cubic-bezier(.175, .885, .32, 1.275),transform .4s cubic-bezier(.175, .885, .32, 1.275)}body{background-color:var(--bg-body);height:100vh;overflow:hidden;display:flex;color:var(--text-body)}.background-blobs{position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;overflow:hidden;pointer-events:none}.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.6;animation:floatBlob 10s infinite alternate}.blob-1{width:500px;height:500px;background:#fca96a;top:-100px;left:-100px}.blob-2{width:400px;height:400px;background:#fcd5b5;bottom:-50px;right:-50px;animation-delay:-5s}.blob-3{width:300px;height:300px;background:#ffd1d1;top:40%;left:40%;animation-delay:-2s}@keyframes floatBlob{0%{transform:translate(0,0) scale(1)}100%{transform:translate(30px,50px) scale(1.1)}}::-webkit-scrollbar{width:8px;height:8px}::-webkit-scrollbar-track{background:rgba(255,143,80,.05);border-radius:10px;margin:35px 0}::-webkit-scrollbar-thumb{background-color:rgba(255,143,80,.3);border-radius:10px;border:2px solid transparent;background-clip:content-box;transition:background-color .3s ease}::-webkit-scrollbar-thumb:hover{background-color:#ff8f50;border:1px solid transparent}::-webkit-scrollbar-button{display:none}.custom-scrollbar::-webkit-scrollbar{width:8px}.custom-scrollbar::-webkit-scrollbar-track{background:0 0;margin:35px 0}.custom-scrollbar::-webkit-scrollbar-thumb:hover{background-color:var(--primary);border:1px solid transparent}.mobile-header{display:none;position:fixed;top:0;left:0;right:0;height:60px;background:var(--bg-card);z-index:100;align-items:center;padding:0 20px;border-bottom:1px solid var(--border-ui)}#sidebar-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(4px);z-index:998}.main-content{flex-grow:1;width:calc(100% - var(--sidebar-width));height:100%;background:var(--bg-glass);backdrop-filter:blur(20px);border-left:1px solid var(--border-ui);padding:40px 50px;overflow-y:auto;position:relative}#menu-placeholder{width:var(--sidebar-width);flex-shrink:0;transition:.3s;position:relative;z-index:1000}.section-title{font-size:1.4rem;font-weight:900;color:var(--text-heading);margin-bottom:20px;display:flex;align-items:center;gap:12px;letter-spacing:-.5px}.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-bottom:30px}.stat-card{background:var(--bg-card);padding:25px;border-radius:28px;box-shadow:var(--shadow-card);transition:all .4s cubic-bezier(.175, .885, .32, 1.275);border:1px solid var(--border-ui);display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;z-index:1}.stat-card:hover{transform:translateY(-8px) scale(1.02);background:var(--bg-card-hover);box-shadow:var(--shadow-hover);border-color:var(--primary);z-index:10}.stat-card h3{font-size:.95rem;color:var(--text-muted);margin-bottom:10px;display:flex;align-items:center;gap:8px;position:relative;z-index:2}.stat-card .value{font-size:2.5rem;font-weight:900;color:var(--text-heading);line-height:1;position:relative;z-index:2}.stat-card .unit{font-size:.9rem;color:var(--primary);font-weight:700;margin-top:8px;position:relative;z-index:2}.stat-watermark{position:absolute;right:-20px;bottom:-20px;font-size:8rem;opacity:.08;transform:rotate(-15deg);transition:all .5s ease;z-index:0;pointer-events:none}.stat-card:hover .stat-watermark{transform:rotate(0) scale(1.1);opacity:.1}.skill-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-bottom:60px}.skill-card{background:var(--bg-card);border-radius:32px;padding:30px 25px;box-shadow:var(--shadow-card);border:1px solid var(--border-ui);position:relative;overflow:hidden;cursor:pointer;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center}.skill-card:hover{transform:translateY(-8px) scale(1.02);background:var(--bg-card-hover)}.skill-icon{width:70px;height:70px;border-radius:24px;position:relative;z-index:2;display:flex;align-items:center;justify-content:center;font-size:2.2rem;margin-bottom:20px;transition:.4s cubic-bezier(.175, .885, .32, 1.275)}.skill-bg-icon{position:absolute;right:-20px;top:10px;font-size:8rem;opacity:.03;z-index:0;transition:.5s}html.dark .skill-bg-icon{opacity:.02}.skill-card:hover .skill-bg-icon{transform:rotate(-15deg) scale(1.1);opacity:.06}.skill-card:hover .skill-icon{transform:scale(1.15) rotate(5deg)}.skill-title{font-size:1.1rem;font-weight:900;color:var(--text-heading);margin-bottom:8px;position:relative;z-index:2}.skill-info{width:100%;display:flex;justify-content:space-between;font-size:.85rem;font-weight:800;color:var(--text-muted);margin-bottom:12px;position:relative;z-index:2}.skill-progress-bg{width:100%;height:8px;background:var(--border-ui);border-radius:10px;overflow:hidden;position:relative;z-index:2}.skill-progress-bar{height:100%;width:0%;border-radius:10px;transition:width 1.5s cubic-bezier(.16, 1, .3, 1)}.skill-reading:hover{box-shadow:0 20px 40px rgba(59,130,246,.15);border-color:rgba(59,130,246,.3)}.skill-reading .skill-icon{color:var(--color-reading);background:rgba(59,130,246,.1)}.skill-reading .skill-progress-bar{background:linear-gradient(90deg,#60a5fa,var(--color-reading))}.skill-nlxh:hover{box-shadow:0 20px 40px rgba(16,185,129,.15);border-color:rgba(16,185,129,.3)}.skill-nlxh .skill-icon{color:var(--color-nlxh);background:rgba(16,185,129,.1)}.skill-nlxh .skill-progress-bar{background:linear-gradient(90deg,#34d399,var(--color-nlxh))}.skill-nlvh:hover{box-shadow:0 20px 40px rgba(245,158,11,.15);border-color:rgba(245,158,11,.3)}.skill-nlvh .skill-icon{color:var(--color-nlvh);background:rgba(245,158,11,.1)}.skill-nlvh .skill-progress-bar{background:linear-gradient(90deg,#fbbf24,var(--color-nlvh))}.skill-lang:hover{box-shadow:0 20px 40px rgba(139,92,246,.15);border-color:rgba(139,92,246,.3)}.skill-lang .skill-icon{color:var(--color-lang);background:rgba(139,92,246,.1)}.skill-lang .skill-progress-bar{background:linear-gradient(90deg,#a78bfa,var(--color-lang))}.map-container{background:linear-gradient(to right,var(--bg-card),rgba(255,255,255,.5));border-radius:40px;padding:50px 0;box-shadow:var(--shadow-card);position:relative;overflow:hidden;border:1px solid var(--border-ui);backdrop-filter:blur(10px)}html.dark .map-container{background:var(--bg-card)}.map-scroll-area{display:flex;align-items:center;gap:50px;padding:20px 60px;overflow-x:auto;scroll-behavior:smooth;position:relative;z-index:10;cursor:grab}.map-scroll-area::-webkit-scrollbar{display:none}.map-scroll-area.active-drag{cursor:grabbing;scroll-behavior:auto!important}.map-line{position:absolute;top:50%;left:0;right:0;height:3px;background:repeating-linear-gradient(to right,var(--border-map) 0,var(--border-map) 15px,transparent 15px,transparent 30px);transform:translateY(-50%);z-index:1;opacity:.8}.map-node{flex-shrink:0;width:150px;height:170px;background:var(--bg-map-node);border-radius:28px;border:4px solid var(--border-map);position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 25px rgba(0,0,0,.05);user-select:none;-webkit-user-drag:none;transition:all .4s cubic-bezier(.175, .885, .32, 1.275)}.map-scroll-area:not(.active-drag) .map-node:hover{transform:translateY(-15px) scale(1.05);border-color:var(--primary);cursor:pointer;box-shadow:0 20px 40px rgba(255,143,80,.2)}.map-node.active{border-color:#ff8f50;box-shadow:0 0 0 8px rgba(255,143,80,.1),0 20px 40px rgba(255,143,80,.2);background:var(--bg-map-active);animation:nodePulse 2s infinite}.map-node.completed{border-color:#22c55e;background:var(--bg-map-completed)}.node-icon{font-size:3rem;margin-bottom:12px;color:var(--text-muted);transition:.3s}.map-node:hover .node-icon{transform:scale(1.1);color:var(--primary)}.map-node.active .node-icon{color:#ff8f50;filter:drop-shadow(0 5px 10px rgba(255, 143, 80, .3))}.map-node.completed .node-icon{color:#22c55e}.node-title{font-size:.85rem;font-weight:800;color:var(--text-muted);text-align:center;padding:0 10px;line-height:1.4;text-transform:uppercase;letter-spacing:.5px}.map-node.active .node-title{color:#ea580c}.map-node.completed .node-title{color:var(--text-heading)}@keyframes nodePulse{0%{box-shadow:0 0 0 0 rgba(255,143,80,.4),0 20px 40px rgba(255,143,80,.2)}70%{box-shadow:0 0 0 20px rgba(255,143,80,0),0 20px 40px rgba(255,143,80,.2)}100%{box-shadow:0 0 0 0 rgba(255,143,80,0),0 20px 40px rgba(255,143,80,.2)}}.hv-modal{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(8px);z-index:9999;display:none;justify-content:center;align-items:center;opacity:0;transition:opacity .3s;cursor:pointer}.hv-modal.show{display:flex;opacity:1}.hv-modal-box{background:var(--bg-card);padding:40px;border-radius:32px;width:90%;max-width:400px;text-align:center;box-shadow:0 30px 60px rgba(0,0,0,.5);border:1px solid var(--border-ui);transform:scale(.9);transition:transform .3s cubic-bezier(.175, .885, .32, 1.275);cursor:default}.hv-modal.show .hv-modal-box{transform:scale(1)}.hv-modal-box h3{color:var(--text-heading);font-weight:900}.hv-modal-box p{color:var(--text-muted);font-weight:500}.hv-btn{width:100%;padding:15px;border-radius:16px;font-weight:800;font-size:1rem;border:none;margin-top:15px;cursor:pointer}.hv-btn-primary{background:var(--primary-gradient);color:#fff;box-shadow:0 10px 20px rgba(255,94,98,.3)}.hv-btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 30px rgba(255,94,98,.5)}.hv-btn-gray{background:var(--bg-body);color:var(--text-muted);border:1px solid var(--border-ui)}.hv-btn-gray:hover{background:var(--bg-card-hover);color:var(--text-heading)}.modal-skill{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(15px);z-index:10000;display:flex;justify-content:center;align-items:center;padding:20px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s,visibility .3s}.modal-skill.show{opacity:1;visibility:visible;pointer-events:auto}.modal-skill-box{background:var(--bg-card);width:100%;max-width:1000px;max-height:90vh;border-radius:40px;border:1px solid var(--border-ui);padding:40px;overflow-y:auto;position:relative;box-shadow:0 30px 60px rgba(0,0,0,.2);transform:translateY(20px);transition:.4s cubic-bezier(.175, .885, .32, 1.275)}.modal-skill.show .modal-skill-box{transform:translateY(0)}.summary-container{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:25px}.summary-card{background:var(--bg-body);padding:20px;border-radius:24px;border:1px solid var(--border-ui)}.summary-card h5{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px;display:flex;align-items:center;gap:8px}.log-table{width:100%;border-collapse:separate;border-spacing:0 8px;margin-top:20px}.log-table th{padding:12px 20px;text-align:left;font-size:.75rem;font-weight:800;color:var(--text-muted);text-transform:uppercase}.log-table td{background:var(--bg-body);padding:18px 20px;border-top:1px solid var(--border-ui);font-size:.9rem}.log-table tr td:first-child{border-radius:16px 0 0 16px;font-weight:900;color:var(--primary);text-align:center;width:60px}.log-table tr td:last-child{border-radius:0 16px 16px 0}.btn-close-modal{position:absolute;top:30px;right:30px;width:45px;height:45px;border-radius:50%;background:var(--bg-body);border:1px solid var(--border-ui);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:.3s;z-index:100}.btn-close-modal:hover{background:#ff4757;color:#fff;transform:rotate(90deg)}.chart-wrapper{background:var(--bg-body);border-radius:30px;padding:25px;border:1px solid var(--border-ui);margin-top:20px;height:320px;position:relative}@media (max-width:768px){.mobile-header{display:flex;z-index:1000}#sidebar-overlay.active{display:block;opacity:1}#menu-placeholder{width:0;position:absolute}#menu-placeholder aside{position:fixed!important;left:0!important;top:0!important;bottom:0!important;transform:translateX(-100%);z-index:9999!important;width:280px!important;transition:transform .3s ease-in-out!important}#menu-placeholder aside.open{transform:translateX(0)!important;box-shadow:10px 0 50px rgba(0,0,0,.5)!important}.main-content{margin-left:0;width:100%;padding:80px 20px 40px}.stats-grid{grid-template-columns:repeat(2,1fr);gap:15px;margin-bottom:30px}.stat-card{padding:20px;border-radius:24px}.stat-card .value{font-size:2rem}.skill-grid{grid-template-columns:1fr;gap:15px}.skill-card{flex-direction:row;text-align:left;padding:20px;gap:20px}.skill-card .skill-icon{margin-bottom:0;width:60px;height:60px;flex-shrink:0}.skill-card .skill-info{margin-bottom:8px}.summary-container{grid-template-columns:1fr}.map-node{width:120px;height:140px;border-radius:24px}}</style> </head> <body class=custom-scrollbar> <div id=global-loader style="position:fixed;inset:0;background:#fff5ec;z-index:99999;display:flex;align-items:center;justify-content:center;transition:opacity .5s ease"> <div style=text-align:center;display:flex;flex-direction:column;align-items:center> <div style=position:relative;width:70px;height:70px;margin-bottom:20px> <img src=../LOGO.WEBP style="width:100%;height:100%;object-fit:contain;position:relative;z-index:2;animation:hopvanPulse 1.5s ease-in-out infinite alternate"> <div id=global-glow style="position:absolute;inset:-15px;background:#ff8f50;filter:blur(20px);opacity:.5;border-radius:50%;z-index:1;animation:hopvanPulse 1.5s ease-in-out infinite alternate"></div> </div> <div style=display:flex;gap:8px> <div class=hopvan-dot style="width:10px;height:10px;background:#ff8f50;border-radius:50%;animation:hopvanBounce 1.4s infinite ease-in-out both"></div> <div class=hopvan-dot style="width:10px;height:10px;background:#ff5e62;border-radius:50%;animation:hopvanBounce 1.4s infinite ease-in-out both;animation-delay:.16s"></div> <div class=hopvan-dot style="width:10px;height:10px;background:#ff8f50;border-radius:50%;animation:hopvanBounce 1.4s infinite ease-in-out both;animation-delay:.32s"></div> </div> </div> </div> <style>@keyframes hopvanPulse{0%{transform:scale(.9)}100%{transform:scale(1.1)}}@keyframes hopvanBounce{0%,100%,80%{transform:translateY(0);opacity:.35}40%{transform:translateY(-8px);opacity:.7}}40%{transform:translateY(-8px);opacity:1}</style> <script>try{"dark"===localStorage.getItem("theme")&&(document.getElementById("global-loader").style.background="#0f172a",document.getElementById("global-glow").style.background="#FF5E62")}catch(e){}window.addEventListener("load",(()=>{const e=document.getElementById("global-loader");e&&(e.style.opacity="0",setTimeout((()=>e.remove()),500))}))</script> <script>"dark"===localStorage.getItem("theme")&&document.documentElement.classList.add("dark")</script> <div class=background-blobs> <div class="blob blob-1"></div> <div class="blob blob-2"></div> <div class="blob blob-3"></div> </div> <div class="mobile-header lg:hidden"> <button onclick=toggleSidebar() class="text-orange-500 text-2xl mr-4"><i class="fas fa-bars"></i></button> <div class="flex items-center gap-2"><img src=../LOGO.WEBP class="w-8 h-8"><span class="font-black text-orange-500 text-lg">HOPVAN</span></div> </div> <div id=sidebar-overlay onclick=toggleSidebar()></div> <div id=menu-placeholder></div> <main class="main-content custom-scrollbar"> <div class=content-wrapper> <div id=hopvan-header-container></div> <div class=stats-grid> <div class=stat-card> <i class="fas fa-crown stat-watermark text-yellow-500"></i> <h3><i class="fas fa-crown text-yellow-500"></i> Cấp độ</h3> <div class=value id=rank-val style=color:#ff8f50>Tân Binh</div> <div class=unit id=next-rank-info>0 ngày:</div> </div> <div class=stat-card> <i class="fas fa-fire stat-watermark text-red-500"></i> <h3><i class="fas fa-fire" style=color:#ff5e62></i> Chuỗi</h3> <div class=value id=streak-val>0</div> <div class=unit>ngày liên tiếp</div> </div> <div class=stat-card> <i class="fas fa-key stat-watermark text-yellow-400"></i> <h3><i class="fas fa-key text-yellow-500"></i> Keys</h3> <div class=value id=keys-val>0</div> <div class=unit>hiện có</div> </div> <div class=stat-card> <i class="fas fa-file-signature stat-watermark text-blue-500"></i> <h3><i class="fas fa-file-alt text-blue-500"></i> Đã làm</h3> <div class=value id=total-exams>0</div> <div class=unit>hoạt động</div> </div> </div> <h3 class=section-title><i class="fas fa-brain text-orange-500"></i> BỐI CẢNH TRI THỨC</h3> <p class="text-gray-500 font-medium mb-8">Phân tích chuyên sâu 10 bài gần nhất cho từng kỹ năng của bạn.</p> <div class=skill-grid> <div class="skill-card skill-reading" onclick='openSkillDetail("reading","Đọc Hiểu","#3b82f6")'> <i class="fas fa-glasses skill-bg-icon text-blue-500"></i> <div class="skill-icon bg-blue-50 text-blue-500 dark:bg-blue-900/30"><i class="fas fa-book-reader"></i></div> <div class=w-full> <div class=skill-title>ĐỌC HIỂU</div> <div class=skill-info><span id=lvl-reading>Lv.1</span><span id=pct-reading>0%</span></div> <div class=skill-progress-bg><div class=skill-progress-bar id=bar-reading></div></div> <p class="text-[10px] font-bold text-gray-400 mt-2 text-center md:text-left uppercase tracking-wider"><i class="fas fa-chart-line mr-1"></i> Xem phân tích AI</p> </div> </div> <div class="skill-card skill-nlxh" onclick='openSkillDetail("nlxh","Nghị Luận Xã Hội","#10b981")'> <i class="fas fa-leaf skill-bg-icon text-green-500"></i> <div class="skill-icon bg-green-50 text-green-500 dark:bg-green-900/30"><i class="fas fa-globe-asia"></i></div> <div class=w-full> <div class=skill-title>NGHỊ LUẬN XÃ HỘI</div> <div class=skill-info><span id=lvl-nlxh>Lv.1</span><span id=pct-nlxh>0%</span></div> <div class=skill-progress-bg><div class=skill-progress-bar id=bar-nlxh></div></div> <p class="text-[10px] font-bold text-gray-400 mt-2 text-center md:text-left uppercase tracking-wider"><i class="fas fa-chart-line mr-1"></i> Xem phân tích AI</p> </div> </div> <div class="skill-card skill-nlvh" onclick='openSkillDetail("nlvh","Nghị Luận Văn Học","#f59e0b")'> <i class="fas fa-scroll skill-bg-icon text-yellow-500"></i> <div class="skill-icon bg-yellow-50 text-yellow-500 dark:bg-yellow-900/30"><i class="fas fa-feather-alt"></i></div> <div class=w-full> <div class=skill-title>NGHỊ LUẬN VĂN HỌC</div> <div class=skill-info><span id=lvl-nlvh>Lv.1</span><span id=pct-nlvh>0%</span></div> <div class=skill-progress-bg><div class=skill-progress-bar id=bar-nlvh></div></div> <p class="text-[10px] font-bold text-gray-400 mt-2 text-center md:text-left uppercase tracking-wider"><i class="fas fa-chart-line mr-1"></i> Xem phân tích AI</p> </div> </div> <div class="skill-card skill-lang" onclick='openSkillDetail("lang","Ngôn Ngữ & Tư Duy","#8b5cf6")'> <i class="fas fa-comment-dots skill-bg-icon text-purple-500"></i> <div class="skill-icon bg-purple-50 text-purple-500 dark:bg-purple-900/30"><i class="fas fa-lightbulb"></i></div> <div class=w-full> <div class=skill-title>NGÔN NGỮ & TƯ DUY</div> <div class=skill-info><span id=lvl-lang>Lv.1</span><span id=pct-lang>0%</span></div> <div class=skill-progress-bg><div class=skill-progress-bar id=bar-lang></div></div> <p class="text-[10px] font-bold text-gray-400 mt-2 text-center md:text-left uppercase tracking-wider"><i class="fas fa-chart-line mr-1"></i> Xem phân tích AI</p> </div> </div> </div> </div> </main> <div id=modal-skill class=modal-skill onclick=closeSkillModal(event)> <div class="modal-skill-box custom-scrollbar" onclick=event.stopPropagation()> <button class=btn-close-modal onclick='document.getElementById("modal-skill").classList.remove("show")'> <i class="fas fa-times"></i> </button> <div class="flex items-center gap-4 mb-8"> <div id=modal-icon-wrap class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl shadow-sm border border-white"></div> <div> <h2 id=modal-title class="text-3xl font-black text-gray-800 dark:text-white">Đọc Hiểu</h2> <p class="text-gray-400 font-bold text-[11px] uppercase tracking-widest mt-1">Báo cáo năng lực 10 bài gần nhất</p> </div> </div> <div class=chart-wrapper> <canvas id=skillChart></canvas> </div> <div class=summary-container id=modal-summary></div> <div class=mt-10> <h4 class="text-lg font-black text-gray-800 dark:text-white mb-4 flex items-center gap-2"> <i class="fas fa-history text-orange-500"></i> Chi tiết phản hồi từ AI </h4> <div class="overflow-x-auto rounded-3xl border border-gray-100 dark:border-slate-700"> <table class="log-table m-0"> <thead class="bg-gray-50 dark:bg-slate-800"> <tr> <th class=w-16>Lượt</th> <th style=width:80px>Điểm</th> <th>Ưu điểm nổi bật</th> <th>Lỗi cần khắc phục</th> </tr> </thead> <tbody id=modal-table-body> </tbody> </table> </div> </div> </div> </div> <script type=module src=../presence.js></script> <script type=module src=gam.js></script> <script src=../chatbot.js></script> <script type=module src=../check-maintenance.js></script> <script type=module>import{initializeApp}from"https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";import{getFirestore,doc,setDoc,increment,collection,query,where,getDocs,onSnapshot}from"https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";import{initMenu}from"./menu.js";import{initHeader}from"./header.js";initHeader("hopvan-header-container");const firebaseConfig={apiKey:"AIzaSyAJ9C2biYeiLPmhakzLZ4mEqfO9_VgPSZE",authDomain:"hopvan-9a648.firebaseapp.com",projectId:"hopvan-9a648",storageBucket:"hopvan-9a648.appspot.com",messagingSenderId:"429347196227",appId:"1:429347196227:web:917b8d019f0efd0f7833f6",measurementId:"G-1BG8PSRG0R"},app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);let userKeys=0,myChart=null,categoryData={reading:[],nlxh:[],nlvh:[],lang:[]};function updateRank(e){let t="Tân Binh",n="3 ngày: Chớm lửa";e>=3&&(t="Chớm Lửa",n="7 ngày: Giữ lửa"),e>=7&&(t="Giữ Lửa",n="30 ngày: Bền lửa"),e>=30&&(t="Bền Lửa",n="100 ngày: Người ở lại"),e>=100&&(t="Người Ở Lại",n="365 ngày: Huyền thoại"),e>=365&&(t="Huyền Thoại",n="Chuỗi vô cực!"),document.getElementById("rank-val").innerText=t,document.getElementById("next-rank-info").innerText=n}async function renderSkillTree(e){const t=query(collection(db,"exam_history"),where("userId","==",e)),n=await getDocs(t);categoryData={reading:[],nlxh:[],nlvh:[],lang:[]};let a=0;n.forEach((e=>{const t=e.data();a++;let n=t.prompt||t.examId||"",s="reading";s=n.includes("Đọc Hiểu")||n.includes("READING")?"reading":n.includes("Nghị Luận Xã Hội")||n.includes("NLXH")?"nlxh":n.includes("Nghị Luận Văn Học")||["Truyện","Thơ","Ký","Kịch","FICTION","POETRY"].some((e=>n.includes(e)))?"nlvh":"lang";let r=Number(t.score)||0;"reading"===s&&r<=4&&r>0&&(r=r/4*10),categoryData[s].push({score:parseFloat(r.toFixed(2)),strengths:Array.isArray(t.strengths)?t.strengths:[],weaknesses:Array.isArray(t.weaknesses)?t.weaknesses:[],timestamp:t.timestamp?t.timestamp.toDate():new Date})})),Object.keys(categoryData).forEach((e=>{categoryData[e].sort(((e,t)=>e.timestamp-t.timestamp));const t=categoryData[e],n=t.length>0?Math.min(7,Math.floor(t.length/3)+1):1,a=Math.round(n/7*100);document.getElementById(`lvl-${e}`).innerText=`Lv.${n}`,document.getElementById(`pct-${e}`).innerText=`${a}%`,document.getElementById(`bar-${e}`).style.width=`${a}%`})),document.getElementById("total-exams").innerText=a}function renderChart(e,t){const n=document.getElementById("skillChart").getContext("2d");myChart&&myChart.destroy();const a=e.map(((e,t)=>`Bài ${t+1}`)),s=e.map((e=>e.score)),r=n.createLinearGradient(0,0,0,300);r.addColorStop(0,t+"40"),r.addColorStop(1,t+"00"),myChart=new Chart(n,{type:"line",data:{labels:a,datasets:[{data:s,borderColor:t,borderWidth:4,pointBackgroundColor:"#fff",pointBorderColor:t,pointBorderWidth:3,pointRadius:6,pointHoverRadius:8,tension:.4,fill:!0,backgroundColor:r}]},options:{responsive:!0,maintainAspectRatio:!1,plugins:{legend:{display:!1}},scales:{y:{min:0,max:10,grid:{color:"rgba(0,0,0,0.05)"},ticks:{font:{family:"Plus Jakarta Sans",weight:"bold"}}},x:{grid:{display:!1},ticks:{font:{family:"Plus Jakarta Sans",weight:"bold"}}}}}})}function renderSummary(e){const t=e.map((e=>e.score)),n=t[t.length-1],a=t.length>1?t.slice(0,-1).reduce(((e,t)=>e+t),0)/(t.length-1):n;let s="Duy trì ổn định",r="fa-minus text-gray-400";n>a+.5?(s="Cải thiện vượt bậc",r="fa-arrow-up text-green-500"):n<a-.5&&(s="Có dấu hiệu chững lại",r="fa-arrow-down text-red-500");const i=e.flatMap((e=>e.weaknesses)).filter((e=>e)).reduce(((e,t)=>(e[t]=(e[t]||0)+1,e)),{}),o=Object.entries(i).sort(((e,t)=>t[1]-e[1]))[0],l=`\n            <div class="summary-card">\n                <h5 class="text-blue-600"><i class="fas fa-chart-line"></i> Phân tích xu hướng</h5>\n                <div class="space-y-3">\n                    <div class="flex items-center justify-between">\n                        <span class="text-sm font-bold text-gray-500">Trạng thái:</span>\n                        <span class="text-sm font-black text-gray-800 dark:text-white"><i class="fas ${r} mr-1"></i> ${s}</span>\n                    </div>\n                    <div class="flex items-center justify-between">\n                        <span class="text-sm font-bold text-gray-500">Điểm cao nhất:</span>\n                        <span class="text-sm font-black text-green-600">${Math.max(...t)} / 10</span>\n                    </div>\n                </div>\n            </div>\n            <div class="summary-card">\n                <h5 class="text-red-600"><i class="fas fa-tools"></i> Chẩn đoán lỗi</h5>\n                <div class="space-y-3">\n                    <div class="flex flex-col">\n                        <span class="text-[11px] font-bold text-gray-400 uppercase">Lỗi thường gặp nhất:</span>\n                        <span class="text-sm font-bold text-red-500 mt-1">${o?o[0]:"Chưa phát hiện lỗi lặp lại"}</span>\n                    </div>\n                    <div class="flex flex-col">\n                        <span class="text-[11px] font-bold text-gray-400 uppercase">Lời khuyên từ AI:</span>\n                        <span class="text-sm font-bold text-orange-500 mt-1">${n<7?"Hãy tập trung bám sát văn bản và lập luận kỹ hơn.":"Luyện tập thêm sự sáng tạo và dẫn chứng thực tế."}</span>\n                    </div>\n                </div>\n            </div>\n        `;document.getElementById("modal-summary").innerHTML=l}initMenu(app),onAuthStateChanged(auth,(e=>{if(e){const t=document.getElementById("avatar-initial");onSnapshot(doc(db,"users",e.uid),(n=>{if(n.exists()){const a=n.data();a.theme&&(localStorage.setItem("theme",a.theme),"dark"===a.theme?document.documentElement.classList.add("dark"):document.documentElement.classList.remove("dark")),userKeys=a.keys||0,document.getElementById("keys-val").innerText=userKeys,document.getElementById("streak-val").innerText=a.streak||0,updateRank(a.streak||0);let s=!1;a.customAvatar?(t.innerHTML=`<img src="${a.customAvatar}" alt="User" style="width: 100%; height: 100%; object-fit: cover;">`,t.style.background="transparent",s=!0):(a.photoURL||e.photoURL)&&(t.innerHTML=`<img src="${a.photoURL||e.photoURL}" alt="User" style="width: 100%; height: 100%; object-fit: cover;">`,t.style.background="transparent",s=!0),!s&&t&&(t.innerHTML="",t.innerText=(a.displayName||"U").charAt(0).toUpperCase(),t.style.background="var(--primary-gradient)")}})),renderSkillTree(e.uid)}else window.location.href="../log.html"})),window.openSkillDetail=(e,t,n)=>{const a=(categoryData[e]||[]).slice(-10);if(0===a.length)return void alert("Bạn chưa có dữ liệu làm bài ở mục này. Hãy luyện tập thêm nhé!");document.getElementById("modal-title").innerText=t;const s=document.getElementById("modal-icon-wrap");s.style.background=n+"15",s.style.color=n;s.innerHTML=`<i class="fas ${{reading:"fa-book-reader",nlxh:"fa-globe-asia",nlvh:"fa-feather-alt",lang:"fa-lightbulb"}[e]}"></i>`,renderChart(a,n);document.getElementById("modal-table-body").innerHTML=[...a].reverse().map(((e,t)=>`\n            <tr>\n                <td class="text-gray-400">#${a.length-t}</td>\n                <td><span class="font-black text-lg bg-orange-100 text-orange-600 px-3 py-1 rounded-lg">${e.score}</span></td>\n                <td class="text-[0.85rem] text-green-600 font-medium leading-relaxed">${e.strengths.slice(0,2).join("<br>• ")||"Chưa ghi nhận"}</td>\n                <td class="text-[0.85rem] text-red-500 font-medium leading-relaxed">${e.weaknesses.slice(0,2).join("<br>• ")||"Chưa ghi nhận"}</td>\n            </tr>\n        `)).join(""),renderSummary(a),document.getElementById("modal-skill").classList.add("show")},window.closeSkillModal=e=>{e.target.classList.contains("modal-skill")&&document.getElementById("modal-skill").classList.remove("show")},window.toggleSidebar=()=>{const e=document.querySelector("aside"),t=document.getElementById("sidebar-overlay");e&&e.classList.toggle("open"),t&&t.classList.toggle("active")}</script> <script>document.addEventListener("contextmenu",(e=>e.preventDefault())),document.addEventListener("keydown",(function(e){if("F12"===e.key||123===e.keyCode)return e.preventDefault(),!1;if(e.ctrlKey){switch(e.key.toLowerCase()){case"u":case"s":case"p":return e.preventDefault(),!1}if(e.shiftKey)switch(e.key.toLowerCase()){case"i":case"j":case"c":return e.preventDefault(),!1}}}))</script> 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HopVan - Nhật Ký Học Tập</title>
+    <meta property="og:title" content="HOPVAN - Nền Tảng Học & Luyện Thi Ngữ Văn" />
+    <meta property="og:description" content="Nền tảng học tập Ngữ Văn tích hợp AI – hỗ trợ tự học thông minh, phân tích tác phẩm, luyện viết hiệu quả." />
+    <meta property="og:image" content="https://hopvan.info.vn/panel-final.webp" />
+    <meta property="og:url" content="https://hopvan.info.vn" />
+    <meta property="og:type" content="article" />
+    <link rel="icon" href="https://hopvan.info.vn/LOGO.WEBP" />
+    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = { darkMode: 'class' }
+    </script>
+
+    <style>
+        :root {
+            --primary: #FF8F50;
+            --primary-gradient: linear-gradient(135deg, #FF8F50, #FF5E62);
+            --sidebar-width: 280px;
+
+            /* MÀU ĐẶC TRƯNG MÔN HỌC */
+            --color-reading: #3b82f6; 
+            --color-nlxh: #10b981;    
+            --color-nlvh: #f59e0b;    
+            --color-lang: #8b5cf6;    
+
+            /* BỘ MÀU SÁNG (MẶC ĐỊNH) */
+            --bg-body: #FFF9F5;
+            --bg-glass: rgba(255, 255, 255, 0.6);
+            --bg-card: rgba(255, 255, 255, 0.95);
+            --bg-card-hover: #FFFFFF;
+            --bg-map-node: #FFFFFF;
+            --bg-map-active: #FFF0E5;
+            --bg-map-completed: #F0FDF4;
+            --border-ui: #F1F5F9;
+            --border-map: #E2E8F0;
+            --text-heading: #1E293B;
+            --text-body: #475569;
+            --text-muted: #94A3B8;
+            --shadow-card: 0 15px 35px -5px rgba(0,0,0,0.03);
+            --shadow-hover: 0 25px 50px -12px rgba(255, 143, 80, 0.25);
+        }
+
+        /* BỘ MÀU TỐI (DARK MODE) */
+        html.dark {
+            --bg-body: #0B1120;       
+            --bg-glass: rgba(17, 24, 39, 0.7);
+            --bg-card: #111827; 
+            --bg-card-hover: #1F2937;
+            --bg-map-node: #111827;
+            --bg-map-active: #1F2937;
+            --bg-map-completed: rgba(34, 197, 94, 0.15);
+            --border-ui: #1F2937;    
+            --border-map: #1F2937;
+            --text-heading: #F8FAFC; 
+            --text-body: #CBD5E1;    
+            --text-muted: #94A3B8;   
+            --shadow-card: 0 15px 35px -5px rgba(0,0,0,0.4);
+            --shadow-hover: 0 25px 50px -12px rgba(255, 143, 80, 0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; transition: background-color 0.4s ease, border-color 0.4s ease, color 0.4s ease, box-shadow 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        body { background-color: var(--bg-body); height: 100vh; overflow: hidden; display: flex; color: var(--text-body); }
+
+        /* --- BACKGROUND --- */
+        .background-blobs { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; overflow: hidden; pointer-events: none; }
+        .blob { position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.6; animation: floatBlob 10s infinite alternate; }
+        .blob-1 { width: 500px; height: 500px; background: #FCA96A; top: -100px; left: -100px; }
+        .blob-2 { width: 400px; height: 400px; background: #FCD5B5; bottom: -50px; right: -50px; animation-delay: -5s; }
+        .blob-3 { width: 300px; height: 300px; background: #FFD1D1; top: 40%; left: 40%; animation-delay: -2s; }
+        @keyframes floatBlob { 0% { transform: translate(0, 0) scale(1); } 100% { transform: translate(30px, 50px) scale(1.1); } }
+
+/* --- SCROLLBAR: GIỮ KÍCH THƯỚC CŨ & CẮT NGẮN 2 ĐẦU ĐỂ NÉ GÓC BO --- */
+        ::-webkit-scrollbar { 
+            width: 8px; 
+            height: 8px; 
+        }
+        ::-webkit-scrollbar-track { 
+            background: rgba(255, 143, 80, 0.05); 
+            border-radius: 10px; 
+            margin: 35px 0; /* Cắt ngắn 2 đầu trên/dưới để không đâm vào góc bo tròn */
+        }
+        ::-webkit-scrollbar-thumb { 
+            background-color: rgba(255, 143, 80, 0.3); 
+            border-radius: 10px; 
+            border: 2px solid transparent; 
+            background-clip: content-box; 
+            transition: background-color 0.3s ease; 
+        }
+        ::-webkit-scrollbar-thumb:hover { 
+            background-color: #FF8F50; 
+            border: 1px solid transparent; 
+        }
+        ::-webkit-scrollbar-button { display: none; }
+
+        /* Áp dụng cho các Modal/Popup */
+        .custom-scrollbar::-webkit-scrollbar { 
+            width: 8px; 
+        }
+        .custom-scrollbar::-webkit-scrollbar-track { 
+            background: transparent; 
+            margin: 35px 0; /* Né góc 40px của Popup */
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover { 
+            background-color: var(--primary); 
+            border: 1px solid transparent;
+        }
+
+        /* --- LAYOUT --- */
+        .mobile-header { display: none; position: fixed; top: 0; left: 0; right: 0; height: 60px; background: var(--bg-card); z-index: 100; align-items: center; padding: 0 20px; border-bottom: 1px solid var(--border-ui); }
+        #sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); z-index: 998; }
+
+        .main-content {
+            flex-grow: 1; width: calc(100% - var(--sidebar-width)); height: 100%;
+            background: var(--bg-glass); backdrop-filter: blur(20px);
+            border-left: 1px solid var(--border-ui);
+            padding: 40px 50px; overflow-y: auto; position: relative;
+        }
+
+        /* --- MENU --- */
+        #menu-placeholder { width: var(--sidebar-width); flex-shrink: 0; transition: 0.3s; position: relative; z-index: 1000; }
+
+
+        /* --- UI COMPONENTS TỐI ƯU HÓA --- */
+        .section-title { font-size: 1.4rem; font-weight: 900; color: var(--text-heading); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; letter-spacing: -0.5px; }
+        
+        /* --- THỐNG KÊ --- */
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-bottom: 30px; }
+        .stat-card {
+            background: var(--bg-card); padding: 25px; border-radius: 28px;
+            box-shadow: var(--shadow-card); transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid var(--border-ui); display: flex; flex-direction: column; justify-content: space-between;
+            position: relative; overflow: hidden; z-index: 1;
+        }
+        .stat-card:hover { 
+            transform: translateY(-8px) scale(1.02); background: var(--bg-card-hover);
+            box-shadow: var(--shadow-hover); border-color: var(--primary); z-index: 10;
+        }
+        .stat-card h3 { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; position: relative; z-index: 2;}
+        .stat-card .value { font-size: 2.5rem; font-weight: 900; color: var(--text-heading); line-height: 1; position: relative; z-index: 2;}
+        .stat-card .unit { font-size: 0.9rem; color: var(--primary); font-weight: 700; margin-top: 8px; position: relative; z-index: 2;}
+        .stat-watermark {
+            position: absolute; right: -20px; bottom: -20px; font-size: 8rem;
+            opacity: 0.08; transform: rotate(-15deg); transition: all 0.5s ease; z-index: 0; pointer-events: none;
+        }
+        .stat-card:hover .stat-watermark { transform: rotate(0deg) scale(1.1); opacity: 0.1; }
+
+        /* 2. SKILL TREE CARDS CẢI TIẾN (GLASSMORPHISM) */
+        .skill-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-bottom: 60px; }
+        .skill-card {
+            background: var(--bg-card); border-radius: 32px; padding: 30px 25px;
+            box-shadow: var(--shadow-card); border: 1px solid var(--border-ui);
+            position: relative; overflow: hidden; cursor: pointer; z-index: 1;
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+        }
+        .skill-card:hover { transform: translateY(-8px) scale(1.02); background: var(--bg-card-hover); }
+        .skill-icon { 
+            width: 70px; height: 70px; border-radius: 24px; position: relative; z-index: 2;
+            display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin-bottom: 20px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .skill-bg-icon { position: absolute; right: -20px; top: 10px; font-size: 8rem; opacity: 0.03; z-index: 0; transition: 0.5s; }
+        html.dark .skill-bg-icon { opacity: 0.02; }
+        .skill-card:hover .skill-bg-icon { transform: rotate(-15deg) scale(1.1); opacity: 0.06; }
+        .skill-card:hover .skill-icon { transform: scale(1.15) rotate(5deg); }
+        .skill-title { font-size: 1.1rem; font-weight: 900; color: var(--text-heading); margin-bottom: 8px; position: relative; z-index: 2; }
+        .skill-info { width: 100%; display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 800; color: var(--text-muted); margin-bottom: 12px; position: relative; z-index: 2; }
+        .skill-progress-bg { width: 100%; height: 8px; background: var(--border-ui); border-radius: 10px; overflow: hidden; position: relative; z-index: 2; }
+        .skill-progress-bar { height: 100%; width: 0%; border-radius: 10px; transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        
+        /* Màu môn học cụ thể */
+        .skill-reading:hover { box-shadow: 0 20px 40px rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.3); }
+        .skill-reading .skill-icon { color: var(--color-reading); background: rgba(59, 130, 246, 0.1); }
+        .skill-reading .skill-progress-bar { background: linear-gradient(90deg, #60a5fa, var(--color-reading)); }
+        
+        .skill-nlxh:hover { box-shadow: 0 20px 40px rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3); }
+        .skill-nlxh .skill-icon { color: var(--color-nlxh); background: rgba(16, 185, 129, 0.1); }
+        .skill-nlxh .skill-progress-bar { background: linear-gradient(90deg, #34d399, var(--color-nlxh)); }
+
+        .skill-nlvh:hover { box-shadow: 0 20px 40px rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.3); }
+        .skill-nlvh .skill-icon { color: var(--color-nlvh); background: rgba(245, 158, 11, 0.1); }
+        .skill-nlvh .skill-progress-bar { background: linear-gradient(90deg, #fbbf24, var(--color-nlvh)); }
+
+        .skill-lang:hover { box-shadow: 0 20px 40px rgba(139, 92, 246, 0.15); border-color: rgba(139, 92, 246, 0.3); }
+        .skill-lang .skill-icon { color: var(--color-lang); background: rgba(139, 92, 246, 0.1); }
+        .skill-lang .skill-progress-bar { background: linear-gradient(90deg, #a78bfa, var(--color-lang)); }
+
+        /* 3. MAP ĐƯỢC THIẾT KẾ LẠI (KHÔNG CÒN LINE TIẾN ĐỘ MÀU CAM) */
+        .map-container {
+            background: linear-gradient(to right, var(--bg-card), rgba(255,255,255,0.5));
+            border-radius: 40px; padding: 50px 0;
+            box-shadow: var(--shadow-card); position: relative; overflow: hidden; border: 1px solid var(--border-ui);
+            backdrop-filter: blur(10px);
+        }
+        html.dark .map-container { background: var(--bg-card); }
+        
+        .map-scroll-area {
+            display: flex; align-items: center; gap: 50px; padding: 20px 60px;
+            overflow-x: auto; scroll-behavior: smooth; position: relative; z-index: 10; cursor: grab;
+        }
+        .map-scroll-area::-webkit-scrollbar { display: none; }
+        .map-scroll-area.active-drag { cursor: grabbing; scroll-behavior: auto !important; }
+
+        /* Đã thay thanh line cứng bằng nét đứt tinh tế */
+        .map-line {
+            position: absolute; top: 50%; left: 0; right: 0; height: 3px; 
+            background: repeating-linear-gradient(to right, var(--border-map) 0, var(--border-map) 15px, transparent 15px, transparent 30px);
+            transform: translateY(-50%); z-index: 1; opacity: 0.8;
+        }
+        
+        .map-node {
+            flex-shrink: 0; width: 150px; height: 170px; background: var(--bg-map-node); border-radius: 28px;
+            border: 4px solid var(--border-map); position: relative; z-index: 2;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); user-select: none; -webkit-user-drag: none;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .map-scroll-area:not(.active-drag) .map-node:hover { 
+            transform: translateY(-15px) scale(1.05); border-color: var(--primary); cursor: pointer; box-shadow: 0 20px 40px rgba(255, 143, 80, 0.2); 
+        }
+        
+        .map-node.active { 
+            border-color: #FF8F50; 
+            box-shadow: 0 0 0 8px rgba(255, 143, 80, 0.1), 0 20px 40px rgba(255, 143, 80, 0.2); 
+            background: var(--bg-map-active);
+            animation: nodePulse 2s infinite;
+        }
+        .map-node.completed { border-color: #22c55e; background: var(--bg-map-completed); }
+        
+        .node-icon { font-size: 3rem; margin-bottom: 12px; color: var(--text-muted); transition: 0.3s; }
+        .map-node:hover .node-icon { transform: scale(1.1); color: var(--primary);}
+        .map-node.active .node-icon { color: #FF8F50; filter: drop-shadow(0 5px 10px rgba(255, 143, 80, 0.3)); }
+        .map-node.completed .node-icon { color: #22c55e; }
+        
+        .node-title { font-size: 0.85rem; font-weight: 800; color: var(--text-muted); text-align: center; padding: 0 10px; line-height: 1.4; text-transform: uppercase; letter-spacing: 0.5px;}
+        .map-node.active .node-title { color: #ea580c; }
+        .map-node.completed .node-title { color: var(--text-heading); }
+        
+        @keyframes nodePulse { 
+            0% { box-shadow: 0 0 0 0 rgba(255, 143, 80, 0.4), 0 20px 40px rgba(255, 143, 80, 0.2); } 
+            70% { box-shadow: 0 0 0 20px rgba(255, 143, 80, 0), 0 20px 40px rgba(255, 143, 80, 0.2); } 
+            100% { box-shadow: 0 0 0 0 rgba(255, 143, 80, 0), 0 20px 40px rgba(255, 143, 80, 0.2); } 
+        }
+
+        /* --- POPUP (MODALS) --- */
+        .hv-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; cursor: pointer; }
+        .hv-modal.show { display: flex; opacity: 1; }
+        .hv-modal-box { 
+            background: var(--bg-card); padding: 40px; border-radius: 32px; width: 90%; max-width: 400px; 
+            text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.5); border: 1px solid var(--border-ui); 
+            transform: scale(0.9); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            cursor: default;
+        }
+        .hv-modal.show .hv-modal-box { transform: scale(1); }
+        .hv-modal-box h3 { color: var(--text-heading); font-weight: 900; }
+        .hv-modal-box p { color: var(--text-muted); font-weight: 500;}
+        .hv-btn { width: 100%; padding: 15px; border-radius: 16px; font-weight: 800; font-size: 1rem; border: none; margin-top: 15px; cursor: pointer; }
+        .hv-btn-primary { background: var(--primary-gradient); color: white; box-shadow: 0 10px 20px rgba(255, 94, 98, 0.3); }
+        .hv-btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255, 94, 98, 0.5); }
+        .hv-btn-gray { background: var(--bg-body); color: var(--text-muted); border: 1px solid var(--border-ui); }
+        .hv-btn-gray:hover { background: var(--bg-card-hover); color: var(--text-heading); }
+
+        /* --- MODAL CHI TIẾT AI (Dành cho Chart) --- */
+        .modal-skill { position: fixed; inset: 0; background: rgba(0,0,0,0.65); backdrop-filter: blur(15px); z-index: 10000; display: flex; justify-content: center; align-items: center; padding: 20px; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.3s, visibility 0.3s; }
+        .modal-skill.show { opacity: 1; visibility: visible; pointer-events: auto; }
+        .modal-skill-box { 
+            background: var(--bg-card); width: 100%; max-width: 1000px; max-height: 90vh; 
+            border-radius: 40px; border: 1px solid var(--border-ui); padding: 40px;
+            overflow-y: auto; position: relative; box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+            transform: translateY(20px); transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .modal-skill.show .modal-skill-box { transform: translateY(0); }
+
+        .summary-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 25px; }
+        .summary-card { background: var(--bg-body); padding: 20px; border-radius: 24px; border: 1px solid var(--border-ui); }
+        .summary-card h5 { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+
+        .log-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; margin-top: 20px; }
+        .log-table th { padding: 12px 20px; text-align: left; font-size: 0.75rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; }
+        .log-table td { background: var(--bg-body); padding: 18px 20px; border-top: 1px solid var(--border-ui); font-size: 0.9rem; }
+        .log-table tr td:first-child { border-radius: 16px 0 0 16px; font-weight: 900; color: var(--primary); text-align: center; width: 60px; }
+        .log-table tr td:last-child { border-radius: 0 16px 16px 0; }
+
+        .btn-close-modal { position: absolute; top: 30px; right: 30px; width: 45px; height: 45px; border-radius: 50%; background: var(--bg-body); border: 1px solid var(--border-ui); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; z-index: 100; }
+        .btn-close-modal:hover { background: #ff4757; color: white; transform: rotate(90deg); }
+
+        .chart-wrapper { background: var(--bg-body); border-radius: 30px; padding: 25px; border: 1px solid var(--border-ui); margin-top: 20px; height: 320px; position: relative; }
+
+        /* --- MOBILE RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .mobile-header { display: flex; z-index: 1000; }
+            #sidebar-overlay.active { display: block; opacity: 1; }
+            
+            #menu-placeholder { width: 0; position: absolute; }
+            #menu-placeholder aside {
+                position: fixed !important; left: 0 !important; top: 0 !important; bottom: 0 !important;
+                transform: translateX(-100%); z-index: 9999 !important; width: 280px !important; 
+                transition: transform 0.3s ease-in-out !important;
+            }
+            #menu-placeholder aside.open { transform: translateX(0) !important; box-shadow: 10px 0 50px rgba(0,0,0,0.5) !important; }
+
+            .main-content { margin-left: 0; width: 100%; padding: 80px 20px 40px; }
+            
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; margin-bottom: 30px; }
+            .stat-card { padding: 20px; border-radius: 24px; }
+            .stat-card .value { font-size: 2rem; } 
+            
+            .skill-grid { grid-template-columns: 1fr; gap: 15px; }
+            .skill-card { flex-direction: row; text-align: left; padding: 20px; gap: 20px; }
+            .skill-card .skill-icon { margin-bottom: 0; width: 60px; height: 60px; flex-shrink: 0; }
+            .skill-card .skill-info { margin-bottom: 8px; }
+            
+            .summary-container { grid-template-columns: 1fr; }
+            .map-node { width: 120px; height: 140px; border-radius: 24px; }
+        }
+    </style>
+</head>
+<body class="custom-scrollbar">
+    <!-- Global Loader -->
+    <div id="global-loader" style="position: fixed; inset: 0; background: #FFF5EC; z-index: 99999; display: flex; align-items: center; justify-content: center; transition: opacity 0.5s ease;">
+        <div style="text-align: center; display: flex; flex-direction: column; align-items: center;">
+            <div style="position: relative; width: 70px; height: 70px; margin-bottom: 20px;">
+                <img src="../LOGO.WEBP" style="width: 100%; height: 100%; object-fit: contain; position: relative; z-index: 2; animation: hopvanPulse 1.5s ease-in-out infinite alternate;">
+                <div id="global-glow" style="position: absolute; inset: -15px; background: #FF8F50; filter: blur(20px); opacity: 0.5; border-radius: 50%; z-index: 1; animation: hopvanPulse 1.5s ease-in-out infinite alternate;"></div>
+            </div>
+            <div style="display: flex; gap: 8px;">
+                <div class="hopvan-dot" style="width: 10px; height: 10px; background: #FF8F50; border-radius: 50%; animation: hopvanBounce 1.4s infinite ease-in-out both;"></div>
+                <div class="hopvan-dot" style="width: 10px; height: 10px; background: #FF5E62; border-radius: 50%; animation: hopvanBounce 1.4s infinite ease-in-out both; animation-delay: 0.16s;"></div>
+                <div class="hopvan-dot" style="width: 10px; height: 10px; background: #FF8F50; border-radius: 50%; animation: hopvanBounce 1.4s infinite ease-in-out both; animation-delay: 0.32s;"></div>
+            </div>
+        </div>
+    </div>
+    <style>
+        @keyframes hopvanPulse { 0% { transform: scale(0.9); } 100% { transform: scale(1.1); } }
+        @keyframes hopvanBounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.35; } 40% { transform: translateY(-8px); opacity: 0.7; } } 40% { transform: translateY(-8px); opacity: 1; } } 40% { transform: scale(1); opacity: 1; } }
+    </style>
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'dark') {
+                document.getElementById('global-loader').style.background = '#0f172a';
+                document.getElementById('global-glow').style.background = '#FF5E62';
+            }
+        } catch(e) {}
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('global-loader');
+            if(loader) {
+                loader.style.opacity = '0';
+                setTimeout(() => loader.remove(), 500);
+            }
+        });
+    </script>
+
+    <script>
+        if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="mobile-header lg:hidden">
+        <button onclick="toggleSidebar()" class="text-orange-500 text-2xl mr-4"><i class="fas fa-bars"></i></button>
+        <div class="flex items-center gap-2"><img src="../LOGO.WEBP" class="w-8 h-8"><span class="font-black text-orange-500 text-lg">HOPVAN</span></div>
+    </div>
+    <div id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+    <div id="menu-placeholder"></div>
+
+    <main class="main-content custom-scrollbar">
+        <div class="content-wrapper">
+            <div id="hopvan-header-container"></div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-crown stat-watermark text-yellow-500"></i>
+                    <h3><i class="fas fa-crown text-yellow-500"></i> Cấp độ</h3>
+                    <div class="value" id="rank-val" style="color: #FF8F50;">Tân Binh</div>
+                    <div class="unit" id="next-rank-info">0 ngày:</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-fire stat-watermark text-red-500"></i>
+                    <h3><i class="fas fa-fire" style="color: #FF5E62;"></i> Chuỗi</h3>
+                    <div class="value" id="streak-val">0</div>
+                    <div class="unit">ngày liên tiếp</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-key stat-watermark text-yellow-400"></i>
+                    <h3><i class="fas fa-key text-yellow-500"></i> Keys</h3>
+                    <div class="value" id="keys-val">0</div>
+                    <div class="unit">hiện có</div>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-file-signature stat-watermark text-blue-500"></i>
+                    <h3><i class="fas fa-file-alt text-blue-500"></i> Đã làm</h3>
+                    <div class="value" id="total-exams">0</div>
+                    <div class="unit">hoạt động</div>
+                </div>
+            </div>
+
+            <h3 class="section-title"><i class="fas fa-brain text-orange-500"></i> BỐI CẢNH TRI THỨC</h3>
+            <p class="text-gray-500 font-medium mb-8">Phân tích chuyên sâu 10 bài gần nhất cho từng kỹ năng của bạn.</p>
+            
+            <div class="skill-grid">
+                <div class="skill-card skill-reading" onclick="openSkillDetail('reading', 'Đọc Hiểu', '#3b82f6')">
+                    <i class="fas fa-glasses skill-bg-icon text-blue-500"></i>
+                    <div class="skill-icon bg-blue-50 text-blue-500 dark:bg-blue-900/30"><i class="fas fa-book-reader"></i></div>
+                    <div class="w-full">
+                        <div class="skill-title">ĐỌC HIỂU</div>
+                        <div class="skill-info"><span id="lvl-reading">Lv.1</span><span id="pct-reading">0%</span></div>
+                        <div class="skill-progress-bg"><div class="skill-progress-bar" id="bar-reading"></div></div>
+                        <p class="text-[10px] font-bold text-gray-400 mt-2 text-center md:text-left uppercase tracking-wider"><i class="fas fa-chart-line mr-1"></i> Xem phân tích AI</p>
+                    </div>
+                </div>
+
+                <div class="skill-card skill-nlxh" onclick="openSkillDetail('nlxh', 'Nghị Luận Xã Hội', '#10b981')">
+                    <i class="fas fa-leaf skill-bg-icon text-green-500"></i>
+                    <div class="skill-icon bg-green-50 text-green-500 dark:bg-green-900/30"><i class="fas fa-globe-asia"></i></div>
+                    <div class="w-full">
+                        <div class="skill-title">NGHỊ LUẬN XÃ HỘI</div>
+                        <div class="skill-info"><span id="lvl-nlxh">Lv.1</span><span id="pct-nlxh">0%</span></div>
+                        <div class="skill-progress-bg"><div class="skill-progress-bar" id="bar-nlxh"></div></div>
+                        <p class="text-[10px] font-bold text-gray-400 mt-2 text-center md:text-left uppercase tracking-wider"><i class="fas fa-chart-line mr-1"></i> Xem phân tích AI</p>
+                    </div>
+                </div>
+
+                <div class="skill-card skill-nlvh" onclick="openSkillDetail('nlvh', 'Nghị Luận Văn Học', '#f59e0b')">
+                    <i class="fas fa-scroll skill-bg-icon text-yellow-500"></i>
+                    <div class="skill-icon bg-yellow-50 text-yellow-500 dark:bg-yellow-900/30"><i class="fas fa-feather-alt"></i></div>
+                    <div class="w-full">
+                        <div class="skill-title">NGHỊ LUẬN VĂN HỌC</div>
+                        <div class="skill-info"><span id="lvl-nlvh">Lv.1</span><span id="pct-nlvh">0%</span></div>
+                        <div class="skill-progress-bg"><div class="skill-progress-bar" id="bar-nlvh"></div></div>
+                        <p class="text-[10px] font-bold text-gray-400 mt-2 text-center md:text-left uppercase tracking-wider"><i class="fas fa-chart-line mr-1"></i> Xem phân tích AI</p>
+                    </div>
+                </div>
+
+                <div class="skill-card skill-lang" onclick="openSkillDetail('lang', 'Ngôn Ngữ & Tư Duy', '#8b5cf6')">
+                    <i class="fas fa-comment-dots skill-bg-icon text-purple-500"></i>
+                    <div class="skill-icon bg-purple-50 text-purple-500 dark:bg-purple-900/30"><i class="fas fa-lightbulb"></i></div>
+                    <div class="w-full">
+                        <div class="skill-title">NGÔN NGỮ & TƯ DUY</div>
+                        <div class="skill-info"><span id="lvl-lang">Lv.1</span><span id="pct-lang">0%</span></div>
+                        <div class="skill-progress-bg"><div class="skill-progress-bar" id="bar-lang"></div></div>
+                        <p class="text-[10px] font-bold text-gray-400 mt-2 text-center md:text-left uppercase tracking-wider"><i class="fas fa-chart-line mr-1"></i> Xem phân tích AI</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="modal-skill" class="modal-skill" onclick="closeSkillModal(event)">
+        <div class="modal-skill-box custom-scrollbar" onclick="event.stopPropagation()">
+            <button class="btn-close-modal" onclick="document.getElementById('modal-skill').classList.remove('show')">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="flex items-center gap-4 mb-8">
+                <div id="modal-icon-wrap" class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl shadow-sm border border-white"></div>
+                <div>
+                    <h2 id="modal-title" class="text-3xl font-black text-gray-800 dark:text-white">Đọc Hiểu</h2>
+                    <p class="text-gray-400 font-bold text-[11px] uppercase tracking-widest mt-1">Báo cáo năng lực 10 bài gần nhất</p>
+                </div>
+            </div>
+
+            <div class="chart-wrapper">
+                <canvas id="skillChart"></canvas>
+            </div>
+
+            <div class="summary-container" id="modal-summary"></div>
+
+            <div class="mt-10">
+                <h4 class="text-lg font-black text-gray-800 dark:text-white mb-4 flex items-center gap-2">
+                    <i class="fas fa-history text-orange-500"></i> Chi tiết phản hồi từ AI
+                </h4>
+                <div class="overflow-x-auto rounded-3xl border border-gray-100 dark:border-slate-700">
+                    <table class="log-table m-0">
+                        <thead class="bg-gray-50 dark:bg-slate-800">
+                            <tr>
+                                <th class="w-16">Lượt</th>
+                                <th style="width: 80px;">Điểm</th>
+                                <th>Ưu điểm nổi bật</th>
+                                <th>Lỗi cần khắc phục</th>
+                            </tr>
+                        </thead>
+                        <tbody id="modal-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="../presence.js"></script>
+    <script type="module" src="gam.js"></script>
+    <script src="../chatbot.js"></script>
+    <script type="module" src="../check-maintenance.js"></script>
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, increment, collection, query, where, getDocs, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { initMenu } from "./menu.js";
+    import { initHeader } from './header.js'; 
+    
+    initHeader('hopvan-header-container');
+
+    const firebaseConfig = { apiKey: "AIzaSyAJ9C2biYeiLPmhakzLZ4mEqfO9_VgPSZE", authDomain: "hopvan-9a648.firebaseapp.com", projectId: "hopvan-9a648", storageBucket: "hopvan-9a648.appspot.com", messagingSenderId: "429347196227", appId: "1:429347196227:web:917b8d019f0efd0f7833f6", measurementId: "G-1BG8PSRG0R" };
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    let userKeys = 0;
+    let myChart = null;
+    let categoryData = { reading: [], nlxh: [], nlvh: [], lang: [] };
+
+    initMenu(app);
+
+    onAuthStateChanged(auth, (user) => {
+        if (user) {
+            const avatarEl = document.getElementById('avatar-initial');
+
+            onSnapshot(doc(db, "users", user.uid), (userSnap) => {
+                if (userSnap.exists()) {
+                    const d = userSnap.data();
+                    
+                    if (d.theme) {
+                        localStorage.setItem('theme', d.theme);
+                        if (d.theme === 'dark') document.documentElement.classList.add('dark');
+                        else document.documentElement.classList.remove('dark');
+                    }
+                    
+                    userKeys = d.keys || 0;
+                    document.getElementById('keys-val').innerText = userKeys;
+                    document.getElementById('streak-val').innerText = d.streak || 0;
+                    updateRank(d.streak || 0);
+
+                    let hasAvatar = false;
+                    if (d.customAvatar) {
+                        avatarEl.innerHTML = `<img src="${d.customAvatar}" alt="User" style="width: 100%; height: 100%; object-fit: cover;">`;
+                        avatarEl.style.background = 'transparent';
+                        hasAvatar = true;
+                    } else if (d.photoURL || user.photoURL) {
+                        avatarEl.innerHTML = `<img src="${d.photoURL || user.photoURL}" alt="User" style="width: 100%; height: 100%; object-fit: cover;">`;
+                        avatarEl.style.background = 'transparent';
+                        hasAvatar = true;
+                    }
+
+                    if (!hasAvatar && avatarEl) {
+                        avatarEl.innerHTML = "";
+                        avatarEl.innerText = (d.displayName || "U").charAt(0).toUpperCase();
+                        avatarEl.style.background = 'var(--primary-gradient)';
+                    }
+                }
+            });
+
+            renderSkillTree(user.uid); 
+        } else {
+            window.location.href = "../log.html";
+        }
+    });
+
+    function updateRank(streak) {
+        let r = "Tân Binh"; let next = "3 ngày: Chớm lửa";
+        if (streak >= 3) { r = "Chớm Lửa"; next = "7 ngày: Giữ lửa"; }
+        if (streak >= 7) { r = "Giữ Lửa"; next = "30 ngày: Bền lửa"; }
+        if (streak >= 30) { r = "Bền Lửa"; next = "100 ngày: Người ở lại"; }
+        if (streak >= 100) { r = "Người Ở Lại"; next = "365 ngày: Huyền thoại"; }
+        if (streak >= 365) { r = "Huyền Thoại"; next = "Chuỗi vô cực!"; }
+        document.getElementById('rank-val').innerText = r; 
+        document.getElementById('next-rank-info').innerText = next;
+    }
+
+    async function renderSkillTree(uid) {
+        // Hỗ trợ đọc từ cả 2 collection (Trắc nghiệm cũ & Lịch sử mới)
+        const qHistory = query(collection(db, "exam_history"), where("userId", "==", uid));
+        const snapHistory = await getDocs(qHistory);
+        
+        categoryData = { reading: [], nlxh: [], nlvh: [], lang: [] };
+        let totalExams = 0;
+        
+        snapHistory.forEach(doc => {
+            const d = doc.data();
+            totalExams++;
+            let type = d.prompt || d.examId || ""; 
+            
+            let cat = 'reading';
+            if (type.includes('Đọc Hiểu') || type.includes('READING')) cat = 'reading';
+            else if (type.includes('Nghị Luận Xã Hội') || type.includes('NLXH')) cat = 'nlxh';
+            else if (type.includes('Nghị Luận Văn Học') || ['Truyện', 'Thơ', 'Ký', 'Kịch', 'FICTION', 'POETRY'].some(t => type.includes(t))) cat = 'nlvh';
+            else cat = 'lang';
+
+            let s = Number(d.score) || 0;
+            // Nếu là thang 4.0 của đọc hiểu, quy về hệ 10 để vẽ cho đồng đều
+            if (cat === 'reading' && s <= 4.0 && s > 0) {
+                s = (s / 4.0) * 10; 
+            }
+
+            categoryData[cat].push({
+                score: parseFloat(s.toFixed(2)),
+                strengths: Array.isArray(d.strengths) ? d.strengths : [],
+                weaknesses: Array.isArray(d.weaknesses) ? d.weaknesses : [],
+                timestamp: d.timestamp ? d.timestamp.toDate() : new Date()
+            });
+        });
+
+        Object.keys(categoryData).forEach(k => {
+            categoryData[k].sort((a, b) => a.timestamp - b.timestamp);
+            
+            const data = categoryData[k];
+            const lvl = data.length > 0 ? Math.min(7, Math.floor(data.length / 3) + 1) : 1;
+            const pct = Math.round((lvl/7)*100);
+            
+            document.getElementById(`lvl-${k}`).innerText = `Lv.${lvl}`;
+            document.getElementById(`pct-${k}`).innerText = `${pct}%`;
+            document.getElementById(`bar-${k}`).style.width = `${pct}%`;
+        });
+
+        document.getElementById('total-exams').innerText = totalExams;
+    }
+
+    // --- MODAL LOGIC VÀ CHART.JS ---
+    window.openSkillDetail = (cat, title, color) => {
+        const rawList = categoryData[cat] || [];
+        const last10 = rawList.slice(-10); 
+
+        if (last10.length === 0) {
+            alert("Bạn chưa có dữ liệu làm bài ở mục này. Hãy luyện tập thêm nhé!");
+            return;
+        }
+
+        document.getElementById('modal-title').innerText = title;
+        const iconWrap = document.getElementById('modal-icon-wrap');
+        iconWrap.style.background = color + '15';
+        iconWrap.style.color = color;
+        const icons = { reading: 'fa-book-reader', nlxh: 'fa-globe-asia', nlvh: 'fa-feather-alt', lang: 'fa-lightbulb' };
+        iconWrap.innerHTML = `<i class="fas ${icons[cat]}"></i>`;
+
+        renderChart(last10, color);
+
+        const tableBody = document.getElementById('modal-table-body');
+        tableBody.innerHTML = [...last10].reverse().map((item, idx) => `
+            <tr>
+                <td class="text-gray-400">#${last10.length - idx}</td>
+                <td><span class="font-black text-lg bg-orange-100 text-orange-600 px-3 py-1 rounded-lg">${item.score}</span></td>
+                <td class="text-[0.85rem] text-green-600 font-medium leading-relaxed">${item.strengths.slice(0,2).join('<br>• ') || 'Chưa ghi nhận'}</td>
+                <td class="text-[0.85rem] text-red-500 font-medium leading-relaxed">${item.weaknesses.slice(0,2).join('<br>• ') || 'Chưa ghi nhận'}</td>
+            </tr>
+        `).join('');
+
+        renderSummary(last10);
+
+        document.getElementById('modal-skill').classList.add('show');
+    };
+
+    window.closeSkillModal = (e) => {
+        // Chỉ đóng khi click ra nền đen
+        if (e.target.classList.contains('modal-skill')) {
+            document.getElementById('modal-skill').classList.remove('show');
+        }
+    };
+
+    function renderChart(data, color) {
+        const ctx = document.getElementById('skillChart').getContext('2d');
+        if (myChart) myChart.destroy();
+
+        const labels = data.map((_, i) => `Bài ${i + 1}`);
+        const scores = data.map(d => d.score);
+
+        const gradient = ctx.createLinearGradient(0, 0, 0, 300);
+        gradient.addColorStop(0, color + '40');
+        gradient.addColorStop(1, color + '00');
+
+        myChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    data: scores,
+                    borderColor: color,
+                    borderWidth: 4,
+                    pointBackgroundColor: "#fff",
+                    pointBorderColor: color,
+                    pointBorderWidth: 3,
+                    pointRadius: 6,
+                    pointHoverRadius: 8,
+                    tension: 0.4, 
+                    fill: true,
+                    backgroundColor: gradient
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { min: 0, max: 10, grid: { color: 'rgba(0,0,0,0.05)' }, ticks: { font: { family: 'Plus Jakarta Sans', weight: 'bold' } } },
+                    x: { grid: { display: false }, ticks: { font: { family: 'Plus Jakarta Sans', weight: 'bold' } } }
+                }
+            }
+        });
+    }
+
+    function renderSummary(data) {
+        const scores = data.map(d => d.score);
+        const latest = scores[scores.length - 1];
+        const prevAvg = scores.length > 1 ? scores.slice(0, -1).reduce((a, b) => a + b, 0) / (scores.length - 1) : latest;
+
+        let trendTxt = "Duy trì ổn định";
+        let trendIcon = "fa-minus text-gray-400";
+        if (latest > prevAvg + 0.5) { trendTxt = "Cải thiện vượt bậc"; trendIcon = "fa-arrow-up text-green-500"; }
+        else if (latest < prevAvg - 0.5) { trendTxt = "Có dấu hiệu chững lại"; trendIcon = "fa-arrow-down text-red-500"; }
+
+        const allErrors = data.flatMap(d => d.weaknesses).filter(x => x);
+        const errorCount = allErrors.reduce((acc, cur) => { acc[cur] = (acc[cur] || 0) + 1; return acc; }, {});
+        const recurringError = Object.entries(errorCount).sort((a,b) => b[1] - a[1])[0];
+
+        const summaryHTML = `
+            <div class="summary-card">
+                <h5 class="text-blue-600"><i class="fas fa-chart-line"></i> Phân tích xu hướng</h5>
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-bold text-gray-500">Trạng thái:</span>
+                        <span class="text-sm font-black text-gray-800 dark:text-white"><i class="fas ${trendIcon} mr-1"></i> ${trendTxt}</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-bold text-gray-500">Điểm cao nhất:</span>
+                        <span class="text-sm font-black text-green-600">${Math.max(...scores)} / 10</span>
+                    </div>
+                </div>
+            </div>
+            <div class="summary-card">
+                <h5 class="text-red-600"><i class="fas fa-tools"></i> Chẩn đoán lỗi</h5>
+                <div class="space-y-3">
+                    <div class="flex flex-col">
+                        <span class="text-[11px] font-bold text-gray-400 uppercase">Lỗi thường gặp nhất:</span>
+                        <span class="text-sm font-bold text-red-500 mt-1">${recurringError ? recurringError[0] : 'Chưa phát hiện lỗi lặp lại'}</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-[11px] font-bold text-gray-400 uppercase">Lời khuyên từ AI:</span>
+                        <span class="text-sm font-bold text-orange-500 mt-1">${latest < 7 ? 'Hãy tập trung bám sát văn bản và lập luận kỹ hơn.' : 'Luyện tập thêm sự sáng tạo và dẫn chứng thực tế.'}</span>
+                    </div>
+                </div>
+            </div>
+        `;
+        document.getElementById('modal-summary').innerHTML = summaryHTML;
+    }
+
+    window.toggleSidebar = () => {
+        const sidebar = document.querySelector('aside');
+        const overlay = document.getElementById('sidebar-overlay');
+        if(sidebar) sidebar.classList.toggle('open');
+        if(overlay) overlay.classList.toggle('active');
+    };
+
+</script>
+
+<script type="text/javascript">
+    document.addEventListener('contextmenu', e => e.preventDefault());
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'F12' || e.keyCode === 123) { e.preventDefault(); return false; }
+        if (e.ctrlKey) {
+            switch (e.key.toLowerCase()) {
+                case 'u': case 's': case 'p': e.preventDefault(); return false;
+            }
+            if (e.shiftKey) {
+                switch (e.key.toLowerCase()) {
+                    case 'i': case 'j': case 'c': e.preventDefault(); return false;
+                }
+            }
+        }
+    });
+</script>
+</body>
+</html>
